@@ -31,7 +31,7 @@ jobs:
   build:
     name: Build and test
     needs: [ game-image ]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: read
@@ -79,7 +79,7 @@ jobs:
   game-image:
     name: RimWorld image
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       packages: write
@@ -102,7 +102,7 @@ jobs:
   pickle:
     name: Pickle suite
     needs: [ game-image ]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     # (retries + 1) * run-timeout + 15 < this, so pickle's watchdog always trips first
     timeout-minutes: 50
     permissions:
@@ -207,7 +207,7 @@ jobs:
     name: ci gate
     if: always()
     needs: [prose, links, game-image, build, pickle, sonar]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - uses: RimWorks/mod-ci/.github/actions/gate@v5
         with:

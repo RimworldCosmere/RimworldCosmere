@@ -32,6 +32,9 @@ public class Surgebinder : Invested {
     private static readonly List<int> IdealCooldownDays = [0, 0, 3, 7, 15];
     private static readonly HediffDef LifelightDef = HediffDefOf.Cosmere_Roshar_Hediff_NW_BoonPassive_Lifelight;
 
+    private List<AbilityDef>? abilitiesAtIdeal;
+    private int abilitiesAtIdealLevel = -1;
+
     private int artPiecesCreated;
     private int artPiecesExcellent;
     private int artPiecesGood;
@@ -83,7 +86,7 @@ public class Surgebinder : Invested {
 
     private SkillRecord Skill => pawn.skills.GetSkill(SkillDefOf.Cosmere_Roshar_Skill_SurgebindingPower);
 
-    public override List<AbilityDef> Abilities => [.. RadiantOrderDef.GetAbilities(CurrentIdeal)];
+    public override List<AbilityDef> Abilities => AbilitiesAtIdeal(CurrentIdeal);
 
     public override string ResourceLabel {
         get {
@@ -751,6 +754,15 @@ public class Surgebinder : Invested {
         if (pawn.WorkTypeIsDisabled(soulcastWork)) return;
         if (pawn.workSettings.GetPriority(soulcastWork) > 0) return;
         pawn.workSettings.SetPriority(soulcastWork, 3);
+    }
+
+    private List<AbilityDef> AbilitiesAtIdeal(int ideal) {
+        if (abilitiesAtIdeal == null || abilitiesAtIdealLevel != ideal) {
+            abilitiesAtIdeal = [.. RadiantOrderDef.GetAbilities(ideal)];
+            abilitiesAtIdealLevel = ideal;
+        }
+
+        return abilitiesAtIdeal;
     }
 
     public override void PostRemove() {

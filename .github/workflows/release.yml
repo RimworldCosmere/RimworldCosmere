@@ -57,25 +57,19 @@ jobs:
 
   game-image:
     name: RimWorld image
-    runs-on: ubuntu-26.04
+    uses: RimWorks/mod-ci/.github/workflows/game-image.yml@v5
     permissions:
       contents: read
       packages: write
-    outputs:
-      image-ref: ${{ steps.image.outputs.image-ref }}
-    steps:
-      - name: Build the RimWorld game image
-        id: image
-        uses: RimWorks/steam-game-image-action@v4
-        with:
-          steam-username: ${{ secrets.STEAM_USERNAME }}
-          steam-config-vdf: ${{ secrets.STEAM_CONFIG_VDF_B64 }}
-          depotdownloader-account: ${{ secrets.DEPOTDOWNLOADER_ACCOUNT_B64 }}
-          branch: 'unstable'
-          variant: linux
-          image: ghcr.io/${{ github.repository_owner }}/rimworld-game-runnable
-          registry-password: ${{ secrets.GITHUB_TOKEN }}
-          skip-if-unchanged: 'true'
+    with:
+      artifact-prefix: release-image-ref
+      image: ghcr.io/${{ github.repository_owner }}/rimworld-game-runnable
+      branches: |
+        1.7=public
+    secrets:
+      STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+      STEAM_CONFIG_VDF_B64: ${{ secrets.STEAM_CONFIG_VDF_B64 }}
+      DEPOTDOWNLOADER_ACCOUNT_B64: ${{ secrets.DEPOTDOWNLOADER_ACCOUNT_B64 }}
 
   prepare:
     needs: [ get-mods, game-image ]
@@ -131,7 +125,7 @@ jobs:
         id: refs
         uses: RimWorks/mod-ci/.github/actions/stage-game-refs@v5
         with:
-          image: ${{ needs.game-image.outputs.image-ref }}
+          image: ${{ fromJSON(needs.game-image.outputs.image-refs)['1.7'] }}
 
       - name: Point msbuild at the refs
         run: echo "GameManagedDir=${{ steps.refs.outputs.managed-dir }}" >> "$GITHUB_ENV"
@@ -217,7 +211,7 @@ jobs:
       - name: Bake the asset pack
         working-directory: RimworldCosmere
         env:
-          GAME_IMAGE: ${{ needs.game-image.outputs.image-ref }}
+          GAME_IMAGE: ${{ fromJSON(needs.game-image.outputs.image-refs)['1.7'] }}
         run: |
           docker run --rm \
             --entrypoint /game/RimWorld \
@@ -310,6 +304,7 @@ jobs:
     uses: RimWorks/mod-ci/.github/workflows/publish.yml@v5
     permissions:
       contents: read
+      actions: read
     secrets:
       STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
       STEAM_PASSWORD: ${{ secrets.STEAM_PASSWORD }}
@@ -319,6 +314,7 @@ jobs:
       version: ${{ needs.semantic-release.outputs.version }}
       branch: ${{ github.ref_name }}
       zip-artifact-pattern: '*-zip'
+      steam-runner: rimworld
       discord-mod-name: Cosmere
       discord-workshop-id: Core=3474223604, Scadrial=3474236328, Roshar=3706867006
       discord-embed-color: E67E22

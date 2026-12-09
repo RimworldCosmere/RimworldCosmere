@@ -55,7 +55,7 @@ jobs:
         id: refs
         uses: RimWorks/mod-ci/.github/actions/stage-game-refs@v5
         with:
-          image: ${{ needs.game-image.outputs.image-ref }}
+          image: ${{ fromJSON(needs.game-image.outputs.image-refs)['1.7'] }}
 
       - name: Point msbuild at the refs
         run: echo "GameManagedDir=${{ steps.refs.outputs.managed-dir }}" >> "$GITHUB_ENV"
@@ -79,25 +79,19 @@ jobs:
   game-image:
     name: RimWorld image
     if: github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-26.04
+    uses: RimWorks/mod-ci/.github/workflows/game-image.yml@v5
     permissions:
       contents: read
       packages: write
-    outputs:
-      image-ref: ${{ steps.image.outputs.image-ref }}
-    steps:
-      - name: Build the RimWorld game image
-        id: image
-        uses: RimWorks/steam-game-image-action@v4
-        with:
-          steam-username: ${{ secrets.STEAM_USERNAME }}
-          steam-config-vdf: ${{ secrets.STEAM_CONFIG_VDF_B64 }}
-          depotdownloader-account: ${{ secrets.DEPOTDOWNLOADER_ACCOUNT_B64 }}
-          branch: 'unstable'
-          variant: linux
-          image: ghcr.io/${{ github.repository_owner }}/rimworld-game-runnable
-          registry-password: ${{ secrets.GITHUB_TOKEN }}
-          skip-if-unchanged: 'true'
+    with:
+      artifact-prefix: ci-image-ref
+      image: ghcr.io/${{ github.repository_owner }}/rimworld-game-runnable
+      branches: |
+        1.7=public
+    secrets:
+      STEAM_USERNAME: ${{ secrets.STEAM_USERNAME }}
+      STEAM_CONFIG_VDF_B64: ${{ secrets.STEAM_CONFIG_VDF_B64 }}
+      DEPOTDOWNLOADER_ACCOUNT_B64: ${{ secrets.DEPOTDOWNLOADER_ACCOUNT_B64 }}
 
   pickle:
     name: Pickle suite
@@ -129,7 +123,7 @@ jobs:
         id: refs
         uses: RimWorks/mod-ci/.github/actions/stage-game-refs@v5
         with:
-          image: ${{ needs.game-image.outputs.image-ref }}
+          image: ${{ fromJSON(needs.game-image.outputs.image-refs)['1.7'] }}
 
       - name: Point msbuild at the refs
         run: echo "GameManagedDir=${{ steps.refs.outputs.managed-dir }}" >> "$GITHUB_ENV"
@@ -151,7 +145,7 @@ jobs:
       # prep and merge jobs would run for nothing
       - uses: RimWorks/mod-ci/.github/actions/pickle-run@v5
         with:
-          game-image: ${{ needs.game-image.outputs.image-ref }}
+          game-image: ${{ fromJSON(needs.game-image.outputs.image-refs)['1.7'] }}
           mod-name: Cosmere - Core
           mod-dirs: |
             CosmereCore:Cosmere.Core
@@ -196,7 +190,7 @@ jobs:
       project-key: RimworldCosmere_RimworldCosmere
       organization: rimworldcosmere
       dotnet-version: 10.0.x
-      game-image: ${{ needs.game-image.outputs.image-ref }}
+      game-image: ${{ fromJSON(needs.game-image.outputs.image-refs)['1.7'] }}
       pre-scan-command: make generate
       exclusions: Styles/**,Cosmere*/Textures/**,Cosmere*/Assemblies/**,**/bin/**,**/obj/**,**/*.generated.cs
       coverage-exclusions: CosmereCore/CosmereCore/**/UI/**,CosmereCore/CosmereCore/**/Patch/**,CosmereCore/CosmereQuickstarts/**,Cosmere.Pickle/**,tools/**

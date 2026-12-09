@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+    <name>[Deprecated] Cosmere - Framework</name>
+    <description>This mod is deprecated. Cosmere - Core now holds everything it did. This version is empty, so you can unsubscribe and keep Cosmere - Core.</description>
+    <author>CryptikLemur</author>
+    <supportedVersions>
+        <li>1.7</li>
+    </supportedVersions>
+    <packageId>CryptikLemur.Cosmere.Framework</packageId>
+</ModMetaData>

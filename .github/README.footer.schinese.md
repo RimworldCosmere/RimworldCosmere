@@ -9,8 +9,7 @@
 * [Gotta Go Fast](https://steamcommunity.com/sharedfiles/filedetails/?id=3712112476)
     * 为移动速度高于常人、或者会飞的小人加速寻路
 * [BetterWeight](https://steamcommunity.com/sharedfiles/filedetails/?id=2221387317)
-    * 按建筑所用的材料给它们真实的重量。装上以后，司卡德利亚的钢推和铁拉手感才对。沉重的钢墙扛得住镕金射币的
-      推，轻的木家具会直接飞出去
+    * 按建筑所用的材料给它们真实的重量。装上以后，司卡德利亚的钢推和铁拉手感才对。沉重的钢墙扛得住镕金射币的推，轻的木家具会直接飞出去
 
 ​
 

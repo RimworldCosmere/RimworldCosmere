@@ -9,8 +9,7 @@ Mods that pair well with the Cosmere mods:
 * [Gotta Go Fast](https://steamcommunity.com/sharedfiles/filedetails/?id=3712112476)
     * Speeds up pathfinding for pawns that move faster than normal, or that fly
 * [BetterWeight](https://steamcommunity.com/sharedfiles/filedetails/?id=2221387317)
-    * Gives buildings real weights based on what they are built from. Steel Pushing and Iron Pulling on Scadrial
-      feel right with it installed. Heavy steel walls resist a Coinshot's Push. Light wooden furniture goes flying
+    * Gives buildings real weights based on what they are built from. Steel Pushing and Iron Pulling on Scadrial feel right with it installed. Heavy steel walls resist a Coinshot's Push. Light wooden furniture goes flying
 
 ​
 
@@ -40,8 +39,6 @@ Thank you to:
 
 * Sir Van ('sir_vann' on Discord) for in-game art
 * Immortalus ('_immortalus' on Discord) for the mod previews and a lot more art
-* Everyone in the RimWorld Discord #mod-development channel, 'aelanna' especially, for fielding a pile of odd
-  questions
+* Everyone in the RimWorld Discord #mod-development channel, 'aelanna' especially, for fielding a pile of odd questions
 
-***This is unofficial fan content, created and shared for non-commercial use. It has not been reviewed by Dragonsteel
-Entertainment, LLC or Ludeon Studios.***
+***This is unofficial fan content, created and shared for non-commercial use. It has not been reviewed by Dragonsteel Entertainment, LLC or Ludeon Studios.***

@@ -4,16 +4,14 @@
 
 ![About](../.github/assets/fallback/about.png)
 
-Cosmere Core carries the Investiture plumbing the rest of the Cosmere mods sit on. On its own it gives you the
-framework, not the magic. Allomancy, Surgebinding, and the rest arrive with their own Shardworld mods.
+Cosmere Core carries the Investiture plumbing the rest of the Cosmere mods sit on. On its own it gives you the framework, not the magic. Allomancy, Surgebinding, and the rest arrive with their own Shardworld mods.
 
 Included features:
 
 - **New StatDefs**
     - `MentalBreakAddFactor`: Changes how likely a pawn is to suffer a mental break
     - `MentalBreakRemoveFactor`: Changes how likely a pawn is to be calmed out of one
-    - `Cosmere_Time_Dilation_Factor`: Used mostly by Scadrial's Bendalloy and Cadmium burners, for tuning things
-      that have no stat of their own (metal burn rate, for one)
+    - `Cosmere_Time_Dilation_Factor`: Used mostly by Scadrial's Bendalloy and Cadmium burners, for tuning things that have no stat of their own (metal burn rate, for one)
     - `Cosmere_Investiture`: How much Investiture a pawn holds
 
 - **Investiture Need**  

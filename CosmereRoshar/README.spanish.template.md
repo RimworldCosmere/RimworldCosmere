@@ -38,8 +38,7 @@
     - Pide un don. Acepta la maldición que viene con él
 
 - **Escenarios**
-    - El Puente Cuatro, las Llanuras Quebradas, Palabras Radiantes, la Caída de Kholinar, el asedio de Urithiru,
-      el Llanto y la Auténtica Desolación
+    - El Puente Cuatro, las Llanuras Quebradas, Palabras Radiantes, la Caída de Kholinar, el asedio de Urithiru, el Llanto y la Auténtica Desolación
 
 ​
 

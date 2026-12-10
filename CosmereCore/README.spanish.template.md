@@ -4,16 +4,14 @@
 
 ![About](../.github/assets/fallback/about.png)
 
-Cosmere Core trae la fontanería de Investidura sobre la que se apoyan los demás mods del Cosmere. Por sí solo te da
-el framework, no la magia. La Alomancia, la Encauzación y el resto llegan con sus propios mods de Esquirla.
+Cosmere Core trae la fontanería de Investidura sobre la que se apoyan los demás mods del Cosmere. Por sí solo te da el framework, no la magia. La Alomancia, la Encauzación y el resto llegan con sus propios mods de Esquirla.
 
 Incluye:
 
 - **Nuevos StatDefs**
     - `MentalBreakAddFactor`: cambia la probabilidad de que un colono sufra un brote mental
     - `MentalBreakRemoveFactor`: cambia la probabilidad de que lo calmen y salga de uno
-    - `Cosmere_Time_Dilation_Factor`: lo usan sobre todo los quemadores de bendaleo y cadmio de Scadrial, para
-      ajustar cosas que no tienen estadística propia (la velocidad de quemado del metal, por ejemplo)
+    - `Cosmere_Time_Dilation_Factor`: lo usan sobre todo los quemadores de bendaleo y cadmio de Scadrial, para ajustar cosas que no tienen estadística propia (la velocidad de quemado del metal, por ejemplo)
     - `Cosmere_Investiture`: cuánta Investidura lleva encima un colono
 
 - **Necesidad de Investidura**  
@@ -42,8 +40,7 @@ Incluye:
 
 ![For Modders](../.github/assets/fallback/for modders.png)
 
-Core es el dueño de los rasgos, necesidades y estadísticas compartidos, para que todos los mundos de Esquirla lean
-lo mismo.  
+Core es el dueño de los rasgos, necesidades y estadísticas compartidos, para que todos los mundos de Esquirla lean lo mismo.  
 Registra una Esquirla nueva a través del componente de partida y engánchate al sistema de Investidura.
 
 ​

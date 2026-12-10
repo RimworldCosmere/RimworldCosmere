@@ -4,8 +4,7 @@
 
 [![Discord](https://img.shields.io/discord/1367704184375349258?style=flat&label=Discord)](https://discord.gg/jTcrKfXdYU) [![GitHub branch status](https://img.shields.io/github/checks-status/RimworldCosmere/RimworldCosmere/main?label=Github)](https://github.com/RimworldCosmere/RimworldCosmere)
 
-***Spoilers ahead. I have marked what I could, but some will get through. The GitHub issues and the Discord are
-not marked at all, so tread carefully there.***
+***Spoilers ahead. I have marked what I could, but some will get through. The GitHub issues and the Discord are not marked at all, so tread carefully there.***
 
 ​
 
@@ -49,8 +48,7 @@ not marked at all, so tread carefully there.***
     - Ask for a boon. Take the curse that comes with it
 
 - **Scenarios**
-    - Bridge Four, the Shattered Plains, Words of Radiance, the Fall of Kholinar, the siege of Urithiru,
-      the Weeping, and the True Desolation
+    - Bridge Four, the Shattered Plains, Words of Radiance, the Fall of Kholinar, the siege of Urithiru, the Weeping, and the True Desolation
 
 ​
 
@@ -86,8 +84,7 @@ Mods that pair well with the Cosmere mods:
 * [Gotta Go Fast](https://steamcommunity.com/sharedfiles/filedetails/?id=3712112476)
     * Speeds up pathfinding for pawns that move faster than normal, or that fly
 * [BetterWeight](https://steamcommunity.com/sharedfiles/filedetails/?id=2221387317)
-    * Gives buildings real weights based on what they are built from. Steel Pushing and Iron Pulling on Scadrial
-      feel right with it installed. Heavy steel walls resist a Coinshot's Push. Light wooden furniture goes flying
+    * Gives buildings real weights based on what they are built from. Steel Pushing and Iron Pulling on Scadrial feel right with it installed. Heavy steel walls resist a Coinshot's Push. Light wooden furniture goes flying
 
 ​
 
@@ -117,8 +114,6 @@ Thank you to:
 
 * Sir Van ('sir_vann' on Discord) for in-game art
 * Immortalus ('_immortalus' on Discord) for the mod previews and a lot more art
-* Everyone in the RimWorld Discord #mod-development channel, 'aelanna' especially, for fielding a pile of odd
-  questions
+* Everyone in the RimWorld Discord #mod-development channel, 'aelanna' especially, for fielding a pile of odd questions
 
-***This is unofficial fan content, created and shared for non-commercial use. It has not been reviewed by Dragonsteel
-Entertainment, LLC or Ludeon Studios.***
+***This is unofficial fan content, created and shared for non-commercial use. It has not been reviewed by Dragonsteel Entertainment, LLC or Ludeon Studios.***

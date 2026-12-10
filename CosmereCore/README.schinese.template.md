@@ -4,16 +4,14 @@
 
 ![About](../.github/assets/fallback/about.png)
 
-Cosmere Core 提供其余寰宇模组所依赖的授予底层。它本身只给你框架，不给你魔法。镕金术、引术以及其他体系，
-都随各自的碎神世界模组一起到来。
+Cosmere Core 提供其余寰宇模组所依赖的授予底层。它本身只给你框架，不给你魔法。镕金术、引术以及其他体系，都随各自的碎神世界模组一起到来。
 
 包含的内容：
 
 - **新的 StatDefs**
     - `MentalBreakAddFactor`：改变小人精神崩溃的概率
     - `MentalBreakRemoveFactor`：改变小人被安抚、从崩溃中恢复的概率
-    - `Cosmere_Time_Dilation_Factor`：主要由斯卡德里亚的弯铝和镉燃烧者使用，用来调节那些没有专属属性的东西
-      （比如金属燃烧速度）
+    - `Cosmere_Time_Dilation_Factor`：主要由斯卡德里亚的弯铝和镉燃烧者使用，用来调节那些没有专属属性的东西（比如金属燃烧速度）
     - `Cosmere_Investiture`：小人身上持有多少授予
 
 - **授予需求**  

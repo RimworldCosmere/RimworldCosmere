@@ -9,9 +9,7 @@ Mods que combinan bien con los mods del Cosmere:
 * [Gotta Go Fast](https://steamcommunity.com/sharedfiles/filedetails/?id=3712112476)
     * Acelera el pathfinding de los colonos que se mueven más rápido de lo normal, o que vuelan
 * [BetterWeight](https://steamcommunity.com/sharedfiles/filedetails/?id=2221387317)
-    * Da a los edificios un peso real según el material con el que están construidos. El Empuje de acero y el Tirón de
-      hierro de Scadrial se sienten bien con este mod puesto. Los muros pesados de acero resisten el Empuje de un
-      Lanzamonedas. Los muebles ligeros de madera salen volando
+    * Da a los edificios un peso real según el material con el que están construidos. El Empuje de acero y el Tirón de hierro de Scadrial se sienten bien con este mod puesto. Los muros pesados de acero resisten el Empuje de un Lanzamonedas. Los muebles ligeros de madera salen volando
 
 ​
 
@@ -41,8 +39,6 @@ Gracias a:
 
 * Sir Van ('sir_vann' en Discord) por el arte del juego
 * Immortalus ('_immortalus' en Discord) por las vistas previas de los mods y mucho más arte
-* Todo el canal #mod-development del Discord de RimWorld, y 'aelanna' en especial, por responder a un montón de
-  preguntas raras
+* Todo el canal #mod-development del Discord de RimWorld, y 'aelanna' en especial, por responder a un montón de preguntas raras
 
-***Esto es contenido de fan no oficial, creado y compartido sin ánimo de lucro. No ha sido revisado por Dragonsteel
-Entertainment, LLC ni por Ludeon Studios.***
+***Esto es contenido de fan no oficial, creado y compartido sin ánimo de lucro. No ha sido revisado por Dragonsteel Entertainment, LLC ni por Ludeon Studios.***

@@ -38,8 +38,7 @@
     - Ask for a boon. Take the curse that comes with it
 
 - **Scenarios**
-    - Bridge Four, the Shattered Plains, Words of Radiance, the Fall of Kholinar, the siege of Urithiru,
-      the Weeping, and the True Desolation
+    - Bridge Four, the Shattered Plains, Words of Radiance, the Fall of Kholinar, the siege of Urithiru, the Weeping, and the True Desolation
 
 ​
 

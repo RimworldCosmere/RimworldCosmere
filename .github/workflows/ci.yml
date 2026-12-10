@@ -96,7 +96,7 @@ jobs:
   pickle:
     name: Pickle suite
     needs: [ game-image ]
-    runs-on: ubuntu-26.04
+    runs-on: gpu
     # (retries + 1) * run-timeout + 15 < this, so pickle's watchdog always trips first
     timeout-minutes: 50
     permissions:
@@ -156,6 +156,7 @@ jobs:
             cosmere.scadrial
             cosmere.roshar
           backend: concord
+          game-version: '1.7'
           staged-mods: RimWorks/Rimworld-Quickstarts:Quickstarts:rimworks.quickstarts
           run-timeout: 15
           retries: 1

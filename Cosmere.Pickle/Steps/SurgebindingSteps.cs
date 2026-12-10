@@ -367,8 +367,8 @@ public class SurgebindingSteps {
             () => DescribeSpot(pawn));
     }
 
-    /// <summary>Roofs a three by three room and walls its east face, which is the direction a
-    /// highstorm blows from, then stands the pawn in the middle of it.</summary>
+    /// <summary>Stands the pawn in the middle of a three by three room that is roofed, walled on its
+    /// east face where a highstorm blows from, and cleared of everything that can burn.</summary>
     /// <param name="ctx">The scenario's context.</param>
     /// <param name="nickname">The pawn's short name.</param>
     [Given("{string} shelters from the storm")]
@@ -386,6 +386,7 @@ public class SurgebindingSteps {
         }
 
         foreach (IntVec3 roofed in Room(cell)) {
+            ClearFlammables(roofed, map);
             map.roofGrid.SetRoof(roofed, RimWorld.RoofDefOf.RoofConstructed);
         }
 
@@ -662,6 +663,13 @@ public class SurgebindingSteps {
     private static void SpawnWall(IntVec3 cell, Map map) {
         Thing wall = ThingMaker.MakeThing(RimWorld.ThingDefOf.Wall, RimWorld.ThingDefOf.Plasteel);
         GenSpawn.Spawn(wall, cell, map, WipeMode.Vanish);
+    }
+
+    private static void ClearFlammables(IntVec3 cell, Map map) {
+        foreach (Thing thing in cell.GetThingList(map).ToList()) {
+            if (thing is Pawn || thing.Destroyed) continue;
+            if (thing is Fire || thing.FlammableNow) thing.Destroy();
+        }
     }
 
     private static bool IsClearOpenGround(IntVec3 cell, Map map) {

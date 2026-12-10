@@ -289,7 +289,7 @@ public class InvestitureHolder : ThingComp {
         base.CompTickInterval(delta);
 
         if (!GenTicks.IsTickIntervalDelta(GenTicks.TickRareInterval, delta)) return;
-        if (Mathf.Approximately(drainRate, 0) || Mathf.Approximately(MaxInvestiture, 0)) return;
+        if (Mathf.Approximately(drainRate, 0) || MaxInvestiture <= 0f) return;
 
         if (parent is Pawn && CurrentInvestitureSelf <= 1) return;
         CurrentInvestitureSelf -= drainRate;

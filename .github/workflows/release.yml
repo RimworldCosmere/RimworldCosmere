@@ -316,7 +316,7 @@ jobs:
       zip-artifact-pattern: '*-zip'
       steam-runner: rimworld
       discord-mod-name: Cosmere
-      discord-workshop-id: Core=3474223604, Scadrial=3474236328, Roshar=3706867006
+      discord-workshop-id: ${{ github.ref_name == 'main' && 'Core=3474223604, Scadrial=3474236328, Roshar=3853613370' || 'Core=3706851018, Scadrial=3706866071, Roshar=3706867006' }}
       discord-embed-color: E67E22
       tag: ${{ needs.semantic-release.outputs.tag }}
       previous-tag: ${{ needs.semantic-release.outputs.previous-tag }}

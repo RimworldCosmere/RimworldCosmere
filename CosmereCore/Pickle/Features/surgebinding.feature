@@ -120,16 +120,18 @@ Feature: surgebinding
     And "Dabbid" stands in the open
     And "Dabbid" is given hediff "Cosmere_Roshar_Hediff_BondsmithCalling_Stormfather"
     Then "Dabbid" is exposed to the storm
-    When game condition "Cosmere_Roshar_HighstormCondition" starts for 3000 ticks
+    When I record the health of "Dabbid"
+    And game condition "Cosmere_Roshar_HighstormCondition" starts for 3000 ticks
     And I wait up to 2000 ticks for the highstorm to reach 0.7 of the season's peak intensity
     Then "Dabbid" is exposed to the storm
     When I wait 300 ticks
     Then "Dabbid" has hediff "Cosmere_Roshar_Hediff_StormfathersRegard"
+    And the recorded health is unchanged
     When game condition "Cosmere_Roshar_HighstormCondition" ends
     Then game condition "Cosmere_Roshar_HighstormCondition" is not active
 
-  # The long window in this file, and it stays long: the objective is surviving a whole storm.
-  # Healed first so the survival turns on the storm's damage and not on a rolled bad back.
+  # The long window in this file, and it stays long: the storm runs the 10000 ticks its def declares.
+  # Healed first so a rolled injury cannot put him down.
   @same-world
   Scenario: standing out the whole storm earns the Stormfather's bond
     Given a colonist "Rlain" exists
@@ -142,9 +144,9 @@ Feature: surgebinding
     Then the capstone "Cosmere_Roshar_Quest_BondStormfather" is NotYetAccepted
     When "Rlain" accepts the capstone "Cosmere_Roshar_Quest_BondStormfather"
     Then the capstone "Cosmere_Roshar_Quest_BondStormfather" is Ongoing
-    When game condition "Cosmere_Roshar_HighstormCondition" starts for 2000 ticks
-    And I wait up to 2000 ticks for the highstorm to reach 0.7 of the season's peak intensity
-    And I wait up to 3000 ticks for game condition "Cosmere_Roshar_HighstormCondition" to end
+    When game condition "Cosmere_Roshar_HighstormCondition" starts for 10000 ticks
+    And I wait up to 3000 ticks for the highstorm to reach 0.7 of the season's peak intensity
+    And I wait up to 8000 ticks for game condition "Cosmere_Roshar_HighstormCondition" to end
     And I wait up to 600 ticks for the capstone "Cosmere_Roshar_Quest_BondStormfather" to settle
     Then the capstone "Cosmere_Roshar_Quest_BondStormfather" is EndedSuccess
     And "Rlain" is bonded to the radiant order "Bondsmith"

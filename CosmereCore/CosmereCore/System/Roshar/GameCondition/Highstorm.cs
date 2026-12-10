@@ -257,7 +257,7 @@ public class Highstorm : RimWorld.GameCondition {
 
     /// <summary>
     ///     A pawn the Stormfather has called is not tested by the storm, he shelters them: no
-    ///     push, a fraction of the damage, and his regard closing their wounds as it passes.
+    ///     push, no damage, and his regard closing the wounds they carry as it passes.
     /// </summary>
     private static bool IsUnderStormfathersRegard(Pawn pawn) {
         HediffDef? calling = HediffDefOf.Cosmere_Roshar_Hediff_BondsmithCalling_Stormfather;
@@ -359,15 +359,14 @@ public class Highstorm : RimWorld.GameCondition {
         if (pawn.Dead) return;
         if (StormlightUtility.IsHighstormImmune(pawn)) return;
 
-        // A called pawn is not a Surgebinder yet, so this replaces that reduction rather than stacking.
         if (IsUnderStormfathersRegard(pawn)) {
-            damage.SetAmount(damage.Amount * 0.15f);
             ApplyRegard(pawn);
-        } else {
-            Surgebinder? surgebinder = pawn.genes?.GetFirstGeneOfType<Surgebinder>();
-            if (surgebinder != null) {
-                damage.SetAmount(damage.Amount * 0.5f / (surgebinder.CurrentIdeal + 1));
-            }
+            return;
+        }
+
+        Surgebinder? surgebinder = pawn.genes?.GetFirstGeneOfType<Surgebinder>();
+        if (surgebinder != null) {
+            damage.SetAmount(damage.Amount * 0.5f / (surgebinder.CurrentIdeal + 1));
         }
 
         pawn.TakeDamage(damage);

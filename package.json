@@ -4,7 +4,7 @@
     "test:release-notes": "node --test tools/semantic-release-notes/tests/*.test.mjs"
   },
   "devDependencies": {
-    "@rimworks/mod-ci": "github:RimWorks/mod-ci#v5",
+    "@rimworks/mod-ci": "github:RimWorks/mod-ci#v5.4.5",
     "semantic-release": "^25.0.9",
     "semantic-release-steam": "^3.1.0"
   }

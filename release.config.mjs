@@ -52,7 +52,7 @@ export default {
                 "releaseRules": [{type: 'build', release: 'patch'}, ...MOD_RELEASE_RULES],
             }
         ],
-        "@semantic-release/release-notes-generator",
+        "./tools/semantic-release-notes/index.mjs",
         [
             "@semantic-release/github",
             {

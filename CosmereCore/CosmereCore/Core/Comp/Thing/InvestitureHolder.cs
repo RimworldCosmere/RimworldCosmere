@@ -161,7 +161,12 @@ public class InvestitureHolder : ThingComp {
 
     private InvestitureHolderProperties Props => (InvestitureHolderProperties)props;
 
-    public bool IsFull => Mathf.Approximately(CurrentInvestiture, MaxInvestiture);
+    public bool IsFull {
+        get {
+            float max = MaxInvestiture;
+            return !float.IsPositiveInfinity(max) && Mathf.Approximately(CurrentInvestiture, max);
+        }
+    }
 
     public override void Initialize(CompProperties props) {
         base.Initialize(props);

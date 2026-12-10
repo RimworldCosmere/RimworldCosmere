@@ -90,7 +90,7 @@ public class Investiture : RimWorld.Need {
         }
     }
 
-    public bool IsMaxLevel => Mathf.Approximately(CurLevel, InvestitureHolder.MaxInvestiture);
+    public bool IsMaxLevel => InvestitureHolder.IsFull;
 
     // ReSharper disable once InconsistentNaming
     public static int GetBreathEquivalentUnitsFromDegree(int degree) {

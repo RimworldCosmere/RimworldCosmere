@@ -362,7 +362,7 @@
 
         <li Class="ScenPart_GameStartDialog">
           <def>GameStartDialog</def>
-          <text>You have escaped the Final Empire. You are hunted and under-equipped, but you have your mind, your strength — and maybe... something more.</text>
+          <text>You have escaped the Final Empire. You are hunted and under-equipped, but you have your mind, your strength, and maybe... something more.</text>
           <closeSound>GameStartSting</closeSound>
         </li>
       </parts>

@@ -107,7 +107,7 @@
         <li Class="ScenPart_GameStartDialog">
           <def>GameStartDialog</def>
           <text>
-            The world has changed. Harmony guides the new Scadrial. As settlers in this age of peace, your survival — and what you build — will define the next era.
+            The world has changed. Harmony guides the new Scadrial. As settlers in this age of peace, your survival, and what you build, will define the next era.
           </text>
           <closeSound>GameStartSting</closeSound>
         </li>

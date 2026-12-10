@@ -3,7 +3,7 @@
     <Cosmere.System.Scadrial.Def.AllomanticAbilityDef ParentName="AbstractToggleSelfBurnAbility">
         <defName>Cosmere_Scadrial_Ability_SteelAura</defName>
         <label>steel sight</label>
-        <description>Reveals nearby sources of metal by tracing fine blue lines through the air.\nEach line points toward a metal object — coin, armor, blade — waiting to be pushed.\nThese lines shimmer with the tension of potential force, visible only to those burning Steel.</description>
+        <description>Reveals nearby sources of metal by tracing fine blue lines through the air.\nEach line points toward a metal object, be it coin, armor, or blade, waiting to be pushed.\nThese lines shimmer with the tension of potential force, visible only to those burning Steel.</description>
         <metal>Steel</metal>
         <hediff>Cosmere_Scadrial_Hediff_SteelAura</hediff>
         <beuPerTick>0.0004</beuPerTick>

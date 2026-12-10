@@ -11,18 +11,18 @@
     <CRO_BondStrained_Text>{PAWN}'s bond with their spren as a {ORDER} is weakening. Their spren seems distant and troubled.\n\nResume actions aligned with their oaths to strengthen the bond.</CRO_BondStrained_Text>
 
     <CRO_BondFractured_Title>{PAWN}'s spren bond is fracturing</CRO_BondFractured_Title>
-    <CRO_BondFractured_Text>{PAWN}'s bond with their spren as a {ORDER} is seriously damaged. Their investiture regeneration is halved and their abilities are weakening.\n\nThis is urgent — {PAWN} must act in accordance with their oaths immediately, or the bond may break entirely.</CRO_BondFractured_Text>
+    <CRO_BondFractured_Text>{PAWN}'s bond with their spren as a {ORDER} is seriously damaged. Their investiture regeneration is halved and their abilities are weakening.\n\nThis is urgent. {PAWN} must act in accordance with their oaths immediately, or the bond may break entirely.</CRO_BondFractured_Text>
 
     <CRO_BondBreaking_Title>{PAWN}'s spren bond is about to break</CRO_BondBreaking_Title>
-    <CRO_BondBreaking_Text>{PAWN}'s bond with their spren as a {ORDER} is on the verge of shattering. If nothing changes, the bond will break and their spren may become a deadeye.\n\nThis is critical — {PAWN} must immediately perform actions aligned with their oaths or the bond will be lost.</CRO_BondBreaking_Text>
+    <CRO_BondBreaking_Text>{PAWN}'s bond with their spren as a {ORDER} is on the verge of shattering. If nothing changes, the bond will break and their spren may become a deadeye.\n\nThis is critical. {PAWN} must immediately perform actions aligned with their oaths or the bond will be lost.</CRO_BondBreaking_Text>
 
     <CRO_BondRegression_Title>{PAWN} has fallen from the {IDEAL}</CRO_BondRegression_Title>
     <CRO_BondRegression_Text>{PAWN}'s bond with their spren as a {ORDER} has weakened significantly. They have lost the power of the {IDEAL} and regressed to a lower level of connection.\n\nTheir abilities and powers have diminished accordingly.</CRO_BondRegression_Text>
 
     <CRO_BondDeath_Title>{PAWN}'s spren has become a deadeye</CRO_BondDeath_Title>
-    <CRO_BondDeath_Text>{PAWN} has broken their oath so completely that their spren bond as a {ORDER} has shattered. Their spren is now a deadeye — a hollow, mindless shell of what it once was, condemned to wander Shadesmar with scratched-out eyes. {PAWN} has lost all Radiant powers and can never bond this spren again.</CRO_BondDeath_Text>
+    <CRO_BondDeath_Text>{PAWN} has broken their oath so completely that their spren bond as a {ORDER} has shattered. Their spren is now a deadeye, a hollow, mindless shell of what it once was, condemned to wander Shadesmar with scratched-out eyes. {PAWN} has lost all Radiant powers and can never bond this spren again.</CRO_BondDeath_Text>
 
-    <CRO_DeadBlade_Text>A dead Shardblade has materialized where {PAWN} once stood as a {ORDER}. The blade is inert — it can still cut, but requires ten heartbeats to summon and its spren will never again respond to its wielder.</CRO_DeadBlade_Text>
+    <CRO_DeadBlade_Text>A dead Shardblade has materialized where {PAWN} once stood as a {ORDER}. The blade is inert. It can still cut, but requires ten heartbeats to summon and its spren will never again respond to its wielder.</CRO_DeadBlade_Text>
     <CRO_FuryBreak>{PAWN} has lost control of their fury!</CRO_FuryBreak>
     <CRO_BreakBond_Gizmo>Break Bond</CRO_BreakBond_Gizmo>
     <CRO_BreakBond_GizmoDesc>Deliberately sever your bond with your spren. This cannot be undone.</CRO_BreakBond_GizmoDesc>

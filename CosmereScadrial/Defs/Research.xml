@@ -4,7 +4,7 @@
 		<defName>Cosmere_Scadrial_MetallicArts</defName>
 		<label>metallic arts</label>
 		<tab>Cosmere</tab>
-		<description>The arcane foundation of Scadrial’s power. This research unlocks the framework for all Metallic Arts—Allomancy, Feruchemy, and Hemalurgy—granting colonists the potential to tap into Investiture through metal.</description>
+		<description>The arcane foundation of Scadrial’s power. This research unlocks the framework for all three Metallic Arts, Allomancy, Feruchemy, and Hemalurgy, granting colonists the potential to tap into Investiture through metal.</description>
 		<baseCost>100</baseCost>
 		<tags>
 			<li>ClassicStart</li>
@@ -48,7 +48,7 @@
 		<defName>Cosmere_Scadrial_Feruchemy</defName>
 		<label>feruchemy</label>
 		<tab>Cosmere</tab>
-		<description>Master the art of balance through storage and retrieval. Feruchemists store their own attributes—such as health, speed, and senses—within metal and draw upon them when needed. Unlocks Feruchemical mechanics, metalminds, and corresponding genetics.</description>
+		<description>Master the art of balance through storage and retrieval. Feruchemists store their own attributes, such as health, speed, and senses, within metal and draw upon them when needed. Unlocks Feruchemical mechanics, metalminds, and corresponding genetics.</description>
 		<baseCost>600</baseCost>
 		<techLevel>Neolithic</techLevel>
 		<researchViewX>1.00</researchViewX>

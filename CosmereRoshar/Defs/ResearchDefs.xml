@@ -3,7 +3,7 @@
     <ResearchProjectDef>
         <defName>Cosmere_Roshar_SphereProduction</defName>
         <label>Sphere Production</label>
-        <description>By replicating Rosharan techniques, your colonists have learned to produce gemstone spheres—polished, standardized orbs capable of holding Stormlight. Though originally used as both currency and power sources, these spheres serve as versatile vessels for light, energy, and craftwork across shardworlds.</description>
+        <description>By replicating Rosharan techniques, your colonists have learned to produce gemstone spheres: polished, standardized orbs capable of holding Stormlight. Though originally used as both currency and power sources, these spheres serve as versatile vessels for light, energy, and craftwork across shardworlds.</description>
         <tab>Cosmere</tab>
         <baseCost>400</baseCost>
         <techLevel>Industrial</techLevel>

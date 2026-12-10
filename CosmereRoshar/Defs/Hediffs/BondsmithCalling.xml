@@ -23,18 +23,18 @@
     <HediffDef ParentName="Cosmere_Roshar_Hediff_BondsmithCalling_Base">
         <defName>Cosmere_Roshar_Hediff_BondsmithCalling_Stormfather</defName>
         <label>hearing the Stormfather</label>
-        <description>This pawn hears a vast, ancient voice calling to them from the storms. The Stormfather — a manifestation of Honor's power — seeks a bond with one who leads and unites.</description>
+        <description>This pawn hears a vast, ancient voice calling to them from the storms. The Stormfather, a manifestation of Honor's power, seeks a bond with one who leads and unites.</description>
     </HediffDef>
 
     <HediffDef ParentName="Cosmere_Roshar_Hediff_BondsmithCalling_Base">
         <defName>Cosmere_Roshar_Hediff_BondsmithCalling_Nightwatcher</defName>
         <label>hearing the Nightwatcher</label>
-        <description>This pawn senses a presence from the Horneater Peaks — the Nightwatcher, daughter of Cultivation, who grants boons and curses. She seeks a bond with one who saves and heals.</description>
+        <description>This pawn senses a presence from the Horneater Peaks. It is the Nightwatcher, daughter of Cultivation, who grants boons and curses. She seeks a bond with one who saves and heals.</description>
     </HediffDef>
 
     <HediffDef ParentName="Cosmere_Roshar_Hediff_BondsmithCalling_Base">
         <defName>Cosmere_Roshar_Hediff_BondsmithCalling_Sibling</defName>
         <label>hearing the Sibling</label>
-        <description>This pawn feels the pulse of something vast and protective beneath the colony. The Sibling — the spren of the tower, of knowledge and shelter — reaches out to one who builds and discovers.</description>
+        <description>This pawn feels the pulse of something vast and protective beneath the colony. The Sibling, the spren of the tower, of knowledge and shelter, reaches out to one who builds and discovers.</description>
     </HediffDef>
 </Defs>

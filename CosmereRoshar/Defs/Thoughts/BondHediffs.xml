@@ -9,7 +9,7 @@
         <stages>
             <li>
                 <label>broken bond</label>
-                <description>I broke my oath. My spren is a deadeye now — a hollow shell of what it once was. The emptiness where the bond used to be is unbearable.</description>
+                <description>I broke my oath. My spren is a deadeye now, a hollow shell of what it once was. The emptiness where the bond used to be is unbearable.</description>
                 <baseMoodEffect>-20</baseMoodEffect>
             </li>
         </stages>

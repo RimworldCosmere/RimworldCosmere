@@ -3,7 +3,7 @@
 	<ThingDef ParentName="DrugBase">
 		<defName>Cosmere_Core_Thing_Alcohol</defName>
 		<label>alcohol</label>
-		<description>A clear, potent alcohol distilled from fermented starches. Burns clean, hits hard. Colonists drink it to take the edge off or numb the pain—literally. Often used in harsh biomes to survive colder nights and colder memories. Allomancers use this in their vials.</description>
+		<description>A clear, potent alcohol distilled from fermented starches. Burns clean, hits hard. Colonists drink it to take the edge off or numb the pain, literally. Often used in harsh biomes to survive colder nights and colder memories. Allomancers use this in their vials.</description>
 		<descriptionHyperlinks>
 			<HediffDef>AlcoholHigh</HediffDef>
 			<HediffDef>AlcoholTolerance</HediffDef>

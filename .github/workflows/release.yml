@@ -39,7 +39,7 @@ jobs:
           echo "✅ Tag format valid."
 
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Determine Cosmere mods
@@ -96,11 +96,11 @@ jobs:
           MOD: ${{ matrix.mod }}
 
       - name: Checkout RimworldCosmere
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           path: 'RimworldCosmere'
 
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: ~/.nuget/packages
           key: ${{ runner.os }}-nuget-${{ hashFiles('**/packages.lock.json') }}
@@ -108,12 +108,12 @@ jobs:
             ${{ runner.os }}-nuget-
 
       - name: Setup Dotnet
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "lts/*"
 
@@ -238,7 +238,7 @@ jobs:
 
 
       - name: Upload zip artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.mod }}-zip
           path: ${{ github.workspace }}/${{ matrix.mod }}-${{ env.BRANCH_NAME }}.zip
@@ -258,17 +258,17 @@ jobs:
       previous-tag: ${{ steps.before.outputs.tag }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "lts/*"
       - name: Install release dependencies
         run: npm ci --ignore-scripts
       - name: Download all zip artifacts
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           pattern: '*-zip'
           path: ./zips

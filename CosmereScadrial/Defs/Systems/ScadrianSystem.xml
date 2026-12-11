@@ -73,7 +73,7 @@
   <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_BodyBase">
     <defName>Cosmere_Scadrial_Body_AagalNod</defName>
     <label>Aagal Nod</label>
-    <description>A blue gas giant, the largest planet in the system. Six moons circle it.</description>
+    <description>A blue gas giant. Six moons circle it.</description>
     <order>2</order>
     <distanceAu>4.8</distanceAu>
     <eccentricity>0.045</eccentricity>

@@ -40,7 +40,7 @@ public static class MetalDetector {
         if (DirectMetalMass(thing, metals, allowAluminum) is float directMass) return directMass;
 
         if (thing.def.defName is "ChunkSlagSteel" or "ChunkMechanoidSlag") {
-            return thing.GetStatValue(RimWorld.StatDefOf.Mass);
+            return OwnMass(thing);
         }
 
         if (StuffMetalMass(thing, allowAluminum) is float stuffMass) return stuffMass;
@@ -48,7 +48,7 @@ public static class MetalDetector {
         if (thing.def.defName.Contains("Ancient") && thing.def.defName != "AncientFence") return 1;
 
         if (RecipesThatMake(thing.def).Any(recipe => RecipeUsesMetalIngredient(recipe, depth + 1, allowAluminum))) {
-            return thing.GetStatValue(RimWorld.StatDefOf.Mass);
+            return OwnMass(thing);
         }
 
         if (thing.def.category == ThingCategory.Pawn && thing is Pawn pawn) {
@@ -57,6 +57,12 @@ public static class MetalDetector {
         }
 
         return PartsMetalMass(thing.def, depth, allowAluminum);
+    }
+
+    private static float OwnMass(Verse.Thing thing) {
+        return thing.def.category == ThingCategory.Building
+            ? thing.def.GetStatValueAbstract(RimWorld.StatDefOf.Mass, thing.Stuff)
+            : thing.GetStatValue(RimWorld.StatDefOf.Mass);
     }
 
     /// <summary>What the thing breaks down into: what it drops when killed, else what it was built from.</summary>
@@ -80,7 +86,7 @@ public static class MetalDetector {
         if (!isMetal) return null;
 
         if (thing.def.category != ThingCategory.Building) {
-            return thing.GetStatValue(RimWorld.StatDefOf.Mass);
+            return OwnMass(thing);
         }
 
         if (thing.def.defName.StartsWith("Mineable")) {

@@ -32,9 +32,9 @@ public static class FactionGeneratorPatch {
     /// </summary>
     /// <param name="faction">The faction def being created or listed.</param>
     /// <param name="world">The world of the planet, or null for a planet that is no Cosmere world.</param>
-    /// <param name="planet">The planet itself, or null when it is not built yet.</param>
+    /// <param name="planet">The def of the planet, or null for a planet with none.</param>
     /// <returns>True when the faction may be created there.</returns>
-    public static bool IsFactionAllowedOn(FactionDef faction, CosmereWorldDef? world, Planet? planet) {
+    public static bool IsFactionAllowedOn(FactionDef faction, CosmereWorldDef? world, PlanetDef? planet) {
         string defName = faction.defName ?? string.Empty;
         CoreModSettings settings = Mod.GetModSettings<CoreModSettings>();
         bool cosmere = ScenarioDefUtility.IsCosmere;
@@ -67,11 +67,10 @@ public static class FactionGeneratorPatch {
     }
 
     /// <summary>Whether a planet shares a star system with a Cosmere world without being one, as Braize, Ashyn and the moons do.</summary>
-    /// <param name="planet">The planet to check. Null is never beside a world.</param>
+    /// <param name="def">The def of the planet to check. Null is never beside a world.</param>
     /// <returns>True for a planet with no Cosmere world in a system that holds one.</returns>
-    public static bool IsBesideCosmereWorld(Planet? planet) {
-        PlanetDef? def = planet?.def;
-        if (def == null || string.IsNullOrEmpty(def.system) || WorldUtility.For(planet) != null) return false;
+    public static bool IsBesideCosmereWorld(PlanetDef? def) {
+        if (def == null || string.IsNullOrEmpty(def.system) || WorldUtility.ForPlanetDef(def) != null) return false;
 
         List<CosmereWorldDef> worlds = DefDatabase<CosmereWorldDef>.AllDefsListForReading;
         for (int i = 0; i < worlds.Count; i++) {
@@ -81,14 +80,21 @@ public static class FactionGeneratorPatch {
         return false;
     }
 
-    internal static (CosmereWorldDef? world, Planet? planet) StartPlanet() {
-        Planet? home = PlanetContext.Home;
-        return home != null ? (WorldUtility.For(home), home) : (WorldUtility.For(PlanetTile.Invalid), null);
+    internal static (CosmereWorldDef? world, PlanetDef? planet) StartPlanet() {
+        PlanetDef? def = PlanetDefOf(null);
+        return (WorldUtility.ForPlanetDef(def), def);
     }
 
-    internal static (CosmereWorldDef? world, Planet? planet) PlanetOf(PlanetLayer layer) {
-        PlanetTile tile = new(0, layer);
-        return (WorldUtility.For(tile), PlanetContext.For(tile));
+    internal static (CosmereWorldDef? world, PlanetDef? planet) PlanetOf(PlanetLayer layer) {
+        PlanetDef? def = PlanetDefOf(layer);
+        return (WorldUtility.ForPlanetDef(def), def);
+    }
+
+    internal static PlanetDef? PlanetDefOf(PlanetLayer? layer) {
+        Planet? planet = layer == null ? PlanetContext.Home : PlanetContext.For(new PlanetTile(0, layer));
+        if (planet != null) return planet.def;
+
+        return PlanetContext.Home == null ? WorldUtility.StartPlanetDef() : null;
     }
 
     /// <summary>
@@ -151,7 +157,7 @@ public static class FactionGeneratorConfigurableFactionsPatch {
     }
 
     private static IEnumerable<FactionDef> FilterFactions(IEnumerable<FactionDef> factions) {
-        (CosmereWorldDef? world, Planet? planet) = FactionGeneratorPatch.StartPlanet();
+        (CosmereWorldDef? world, PlanetDef? planet) = FactionGeneratorPatch.StartPlanet();
         foreach (FactionDef faction in factions) {
             bool allowed = FactionGeneratorPatch.IsFactionAllowedOn(faction, world, planet);
 
@@ -193,7 +199,7 @@ public static class FactionGeneratorCreateFactionPatch {
         // a scripted story beat outranks the world gate; ordinary world generation does not bypass it.
         if (FactionGeneratorPatch.IsScriptedCreation) return Control.Continue;
 
-        (CosmereWorldDef? world, Planet? planet) = FactionGeneratorPatch.PlanetOf(layer);
+        (CosmereWorldDef? world, PlanetDef? planet) = FactionGeneratorPatch.PlanetOf(layer);
         return FactionGeneratorPatch.IsFactionAllowedOn(facDef, world, planet) ? Control.Continue : Control.Cancel;
     }
 }

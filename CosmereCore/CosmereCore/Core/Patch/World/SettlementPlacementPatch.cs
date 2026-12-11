@@ -1,5 +1,4 @@
 using Concord;
-using InterstellarFramework.Planets;
 using InterstellarFramework.Worldgen;
 using RimWorld.Planet;
 
@@ -11,7 +10,6 @@ public abstract class SettlementPlacementPatch : WorldGenStepPlanetSettlements {
     private static void AfterAllowedOn(PlanetLayer layer, ControlHandle<bool> ch) {
         if (!ch.ReturnValue) return;
 
-        Planet? planet = PlanetContext.For(new PlanetTile(0, layer));
-        if (FactionGeneratorPatch.IsBesideCosmereWorld(planet)) ch.ReturnValue = false;
+        if (FactionGeneratorPatch.IsBesideCosmereWorld(FactionGeneratorPatch.PlanetDefOf(layer))) ch.ReturnValue = false;
     }
 }

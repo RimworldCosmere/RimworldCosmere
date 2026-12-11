@@ -62,10 +62,16 @@ public static class WorldUtility {
     /// <summary>The world of the start planet on the Create System draft, which is what generates first.</summary>
     /// <returns>The world whose planet the draft starts on, or null when there is no draft or its start planet belongs to no world.</returns>
     public static CosmereWorldDef? ForStartPlanet() {
+        return ForPlanetDef(StartPlanetDef());
+    }
+
+    /// <summary>The def of the start planet on the Create System draft.</summary>
+    /// <returns>The start row's <see cref="PlanetDef" />, or null when there is no draft or its start row is no planet.</returns>
+    public static PlanetDef? StartPlanetDef() {
         SystemDraft? draft = SystemDraftComponent.Active;
         if (draft == null || draft.StartIndex < 0 || draft.StartIndex >= draft.Entries.Count) return null;
 
-        return ForPlanetDef(SystemBodyDef.Named<PlanetDef>(draft.Entries[draft.StartIndex].defName));
+        return SystemBodyDef.Named<PlanetDef>(draft.Entries[draft.StartIndex].defName);
     }
 
     /// <summary>The world of a pawn generated on the tile. Without a valid tile, the installed planet's world, else the start planet's.</summary>
@@ -77,7 +83,7 @@ public static class WorldUtility {
         return For(PlanetTile.Invalid);
     }
 
-    private static CosmereWorldDef? ForPlanetDef(PlanetDef? def) {
+    internal static CosmereWorldDef? ForPlanetDef(PlanetDef? def) {
         if (def == null) return null;
 
         List<CosmereWorldDef> worlds = DefDatabase<CosmereWorldDef>.AllDefsListForReading;

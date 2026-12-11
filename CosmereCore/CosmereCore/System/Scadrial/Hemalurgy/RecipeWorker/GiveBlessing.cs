@@ -26,12 +26,15 @@ public class GiveBlessing : Recipe_Surgery {
         // not this one twice - another Blessing on top is fine, thats how a kandra carries more than one
         if (pawn.health?.hediffSet?.HasHediff(blessing) == true) return false;
 
-        // Waking a mistwraith up, or adding to a kandra that is already awake.
-        if (pawn.health?.hediffSet?.HasHediff(HediffDefOf.Cosmere_Scadrial_Hediff_Mistwraith) == true) {
-            return true;
-        }
+        if (CanWake(pawn)) return true;
 
         return KandraUtility.IsKandra(pawn);
+    }
+
+    private static bool CanWake(Pawn pawn) {
+        if (!KandraUtility.IsMistwraith(pawn)) return false;
+
+        return pawn.RaceProps.Humanlike || pawn.Faction == Faction.OfPlayer;
     }
 
     public override IEnumerable<BodyPartRecord> GetPartsToApplyOn(Pawn pawn, RecipeDef recipe) {
@@ -55,19 +58,30 @@ public class GiveBlessing : Recipe_Surgery {
             return;
         }
 
+        if (billDoer != null) {
+            if (CheckSurgeryFail(billDoer, pawn, ingredients, part, bill)) return;
+
+            TaleRecorder.RecordTale(TaleDefOf.DidSurgery, billDoer, pawn);
+        }
+
+        Pawn kandra = pawn;
         if (KandraUtility.IsKandra(pawn)) {
             // Already a kandra. It is gaining a Blessing, not being made into one.
             KandraUtility.GiveBlessing(pawn, blessing);
-        } else {
+        } else if (!CanWake(pawn)) {
+            return;
+        } else if (pawn.RaceProps.Humanlike) {
             KandraUtility.Become(pawn, blessing);
+        } else {
+            kandra = KandraUtility.WakeMistwraith(pawn, blessing);
         }
 
         Messages.Message(
             "CS_BecameKandra".Translate(
-                pawn.NameShortColored.Named("PAWN"),
+                kandra.NameShortColored.Named("PAWN"),
                 blessing.LabelCap.Named("BLESSING")
             ),
-            pawn,
+            kandra,
             MessageTypeDefOf.NeutralEvent,
             false
         );

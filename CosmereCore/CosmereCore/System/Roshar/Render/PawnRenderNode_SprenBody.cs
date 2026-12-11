@@ -17,8 +17,12 @@ public class PawnRenderNode_SprenBody : PawnRenderNode {
         if (graphicData == null) return null;
 
         string basePath = graphicData.texPath;
-        string gender = pawn.gender == Gender.Female ? "female" : "male";
-        int variantCount = GetVariantCount(basePath, gender);
+        string suffix = pawn.gender == Gender.Female ? "_female" : "_male";
+        int variantCount = GetVariantCount(basePath, suffix);
+        if (variantCount == 0) {
+            suffix = string.Empty;
+            variantCount = GetVariantCount(basePath, suffix);
+        }
 
         if (variantCount == 0) {
             Graphic fallback = graphicData.Graphic;
@@ -27,11 +31,10 @@ public class PawnRenderNode_SprenBody : PawnRenderNode {
         }
 
         int variant = pawn.thingIDNumber % variantCount + 1;
-        string variantPath = $"{basePath}{variant}_{gender}";
 
         return GraphicDatabase.Get<Graphic_Multi>(
-            variantPath,
-            Verse.ShaderDatabase.Cutout,
+            $"{basePath}{variant}{suffix}",
+            Verse.ShaderDatabase.Transparent,
             graphicData.drawSize,
             Color.white
         );
@@ -43,13 +46,13 @@ public class PawnRenderNode_SprenBody : PawnRenderNode {
         return MeshPool.GetMeshSetForSize(graphic.drawSize.x, graphic.drawSize.y);
     }
 
-    private static int GetVariantCount(string basePath, string gender) {
-        string cacheKey = $"{basePath}_{gender}";
+    private static int GetVariantCount(string basePath, string suffix) {
+        string cacheKey = basePath + suffix;
         if (VariantCountCache.TryGetValue(cacheKey, out int count)) return count;
 
         count = 0;
         for (int i = 1; i <= 20; i++) {
-            if (ContentFinder<Texture2D>.Get($"{basePath}{i}_{gender}_south", false) != null) {
+            if (ContentFinder<Texture2D>.Get($"{basePath}{i}{suffix}_south", false) != null) {
                 count = i;
             } else {
                 break;

@@ -132,6 +132,14 @@
                 </statFactors>
             </li>
         </stages>
+        <renderNodeProperties>
+            <li>
+                <debugLabel>Kandra shape</debugLabel>
+                <nodeClass>Cosmere.System.Scadrial.Kandra.PawnRenderNode_KandraShape</nodeClass>
+                <workerClass>Cosmere.System.Scadrial.Kandra.PawnRenderNodeWorker_KandraShape</workerClass>
+                <baseLayer>0</baseLayer>
+            </li>
+        </renderNodeProperties>
     </HediffDef>
 
     <!-- Only while the kandra is actually in its own body. A working disguise costs nothing. -->
@@ -195,6 +203,14 @@
                 </statFactors>
             </li>
         </stages>
+        <renderNodeProperties>
+            <li>
+                <debugLabel>Kandra shape</debugLabel>
+                <nodeClass>Cosmere.System.Scadrial.Kandra.PawnRenderNode_KandraShape</nodeClass>
+                <workerClass>Cosmere.System.Scadrial.Kandra.PawnRenderNodeWorker_KandraShape</workerClass>
+                <baseLayer>0</baseLayer>
+            </li>
+        </renderNodeProperties>
     </HediffDef>
 
 </Defs>

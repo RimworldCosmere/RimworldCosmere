@@ -115,7 +115,7 @@ game-log: ## Follow the Cosmere run log
 pickle: quick ## Run the Pickle suite headless (FILTER=<term> narrows it, INSTANCE=<name> lets runs go in parallel)
 	@echo "$(BLUE)Running Pickle suite...$(NC)"
 	@stamp=$$(mktemp); \
-	cd "$(CURDIR)" && gamecrate rimworld $(PICKLE_PROFILE) \
+	cd "$(CURDIR)" && gamecrate run $(PICKLE_PROFILE) \
 		$(if $(PICKLE_INSTANCE),--instance $(PICKLE_INSTANCE)) \
 		--mode headless --no-detach --no-replace --timeout $(PICKLE_TIMEOUT) -- \
 		"-pickle-run=$(PICKLE_FILTER)" \

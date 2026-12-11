@@ -47,6 +47,11 @@ public class DormantConnection : ThingComp {
         hiddenGenes.Add(geneDef, interval);
     }
 
+    /// <summary>Drops every hidden gene, so none of them can wake later.</summary>
+    public void Clear() {
+        hiddenGenes.Clear();
+    }
+
     public override void PostExposeData() {
         base.PostExposeData();
 

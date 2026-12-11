@@ -13,14 +13,15 @@ namespace Cosmere.Pickle.Lookup;
 /// <summary>Lookups every Cosmere step class shares: pawns by the name a feature file
 /// uses, Cosmere defs by name, and an assertion that reports what it found.</summary>
 public static class CosmereLookup {
-    /// <summary>Finds a player pawn by nickname, the same match the built-in
-    /// <c>a colonist {string} exists</c> step makes.</summary>
+    /// <summary>Finds a pawn by nickname. A free colonist wins, the same match the built-in
+    /// <c>a colonist {string} exists</c> step makes; failing that, any living spawned pawn on any map.</summary>
     /// <param name="ctx">The scenario's context.</param>
     /// <param name="nickname">The pawn's short name, as the feature file writes it.</param>
-    /// <returns>The living player pawn with that nickname.</returns>
+    /// <returns>The pawn with that nickname.</returns>
     public static Pawn RequirePawn(PickleContext ctx, string nickname) {
         Pawn? pawn = PawnsFinder.AllMaps_FreeColonists
-            .FirstOrDefault(p => string.Equals(p.Name?.ToStringShort, nickname, StringComparison.OrdinalIgnoreCase));
+            .FirstOrDefault(p => HasNickname(p, nickname))
+            ?? PawnsFinder.AllMaps_Spawned.FirstOrDefault(p => !p.Dead && HasNickname(p, nickname));
 
         if (pawn == null) {
             ctx.Require(false, $"no pawn nicknamed '{nickname}'. player pawns present: {DescribeColonists()}");
@@ -174,6 +175,10 @@ public static class CosmereLookup {
         return held == null || held.Count == 0
             ? "the pawn holds no abilities"
             : $"the pawn holds: {string.Join(", ", held.Select(a => a.def.defName).OrderBy(n => n, StringComparer.OrdinalIgnoreCase))}";
+    }
+
+    private static bool HasNickname(Pawn pawn, string nickname) {
+        return string.Equals(pawn.Name?.ToStringShort, nickname, StringComparison.OrdinalIgnoreCase);
     }
 
     private static string DescribeColonists() {

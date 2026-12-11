@@ -50,6 +50,9 @@ public static partial class ThingDefOf {
     [MayRequire("Cosmere.Scadrial")]
     public static ThingDef Cosmere_Scadrial_Thing_AshVent;
 
+    [MayRequire("Cosmere.Scadrial")]
+    public static ThingDef Cosmere_Scadrial_Race_Mistwraith;
+
     static ThingDefOf() {
         DefOfHelper.EnsureInitializedInCtor(typeof(ThingDefOf));
     }

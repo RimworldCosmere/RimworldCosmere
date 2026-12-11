@@ -41,6 +41,24 @@ public static class KandraShapeGraphicUtility {
         return forms.Current != null ? forms.Current.animalKind : forms.TrueBody?.animalKind;
     }
 
+    /// <summary>Whether the pawn is drawn as a mistwraith: its Blessing is broken, wholly or by one spike.</summary>
+    /// <returns>True while the pawn has the mistwraith or the half-blessed hediff.</returns>
+    public static bool IsDrawnAsMistwraith(Pawn? pawn) {
+        HediffSet? set = pawn?.health?.hediffSet;
+        if (set == null) return false;
+
+        return set.HasHediff(HediffDefOf.Cosmere_Scadrial_Hediff_Mistwraith)
+            || set.HasHediff(HediffDefOf.Cosmere_Scadrial_Hediff_HalfBlessed);
+    }
+
+    /// <summary>The animal a kandra is drawn as. Draw code only; gameplay reads <see cref="WornKind" />.</summary>
+    /// <returns>The mistwraith kind while <see cref="IsDrawnAsMistwraith" /> holds, otherwise <see cref="WornKind" />.</returns>
+    public static PawnKindDef? ShownKind(Pawn? pawn) {
+        if (pawn?.TryGetComp<CompKandraForms>() == null) return null;
+
+        return IsDrawnAsMistwraith(pawn) ? PawnKindDefOf.Cosmere_Scadrial_Mistwraith : WornKind(pawn);
+    }
+
     /// <summary>
     ///     The graphic data for the worn animal, picking the female variant when there is one.
     /// </summary>
@@ -57,7 +75,7 @@ public static class KandraShapeGraphicUtility {
     /// </remarks>
     /// <returns>The graphic data for the worn animal, or null when there is no worn animal and no def extension to fall back on.</returns>
     public static GraphicData? DataFor(Pawn? pawn) {
-        PawnKindDef? kind = WornKind(pawn);
+        PawnKindDef? kind = ShownKind(pawn);
         if (kind?.lifeStages is { Count: > 0 }) {
             PawnKindLifeStage stage = kind.lifeStages[^1];
 
@@ -106,6 +124,11 @@ public class PawnRenderNode_KandraShape : PawnRenderNode {
     }
 
     public override Graphic? GraphicFor(Pawn pawn) {
+        if (hediff?.def == HediffDefOf.Cosmere_Scadrial_Hediff_AnimalShape
+            && KandraShapeGraphicUtility.IsDrawnAsMistwraith(pawn)) {
+            return null;
+        }
+
         GraphicData? data = KandraShapeGraphicUtility.DataFor(pawn);
         if (data == null || string.IsNullOrEmpty(data.texPath)) return null;
 

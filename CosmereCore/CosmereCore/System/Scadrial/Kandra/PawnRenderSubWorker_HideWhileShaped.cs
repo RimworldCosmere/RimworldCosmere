@@ -4,7 +4,7 @@ using Verse;
 namespace Cosmere.System.Scadrial.Kandra;
 
 /// <summary>
-///     Hides a vanilla humanlike node while the pawn is wearing an animal.
+///     Hides a vanilla humanlike node while the pawn is drawn as an animal, a mistwraith included.
 /// </summary>
 /// <remarks>
 ///     <c>PawnRenderNode.AppendRequests</c> consults every subworker and returns before it
@@ -14,7 +14,7 @@ namespace Cosmere.System.Scadrial.Kandra;
 ///     along for free.
 ///     <para>
 ///         This is appended to the vanilla Humanlike tree, so it is consulted for every colonist,
-///         raider and visitor in the game. It must stay a single null-checked comp lookup.
+///         raider and visitor in the game. A pawn with no kandra comp must stop at that one null-checked comp lookup.
 ///     </para>
 /// </remarks>
 public class PawnRenderSubWorker_HideWhileShaped : PawnRenderSubWorker {
@@ -29,7 +29,7 @@ public class PawnRenderSubWorker_HideWhileShaped : PawnRenderSubWorker {
     public static int Vetoes { get; private set; }
 
     public override bool CanDrawNowSub(PawnRenderNode node, PawnDrawParms parms) {
-        if (KandraShapeGraphicUtility.WornKind(parms.pawn) == null) return true;
+        if (KandraShapeGraphicUtility.ShownKind(parms.pawn) == null) return true;
 
         Vetoes++;
         return false;

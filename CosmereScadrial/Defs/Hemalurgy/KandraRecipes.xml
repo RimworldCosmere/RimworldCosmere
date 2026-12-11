@@ -18,6 +18,7 @@
         </researchPrerequisites>
         <recipeUsers>
             <li>Human</li>
+            <li>Cosmere_Scadrial_Race_Mistwraith</li>
         </recipeUsers>
         <!-- No ingredients here on purpose. Def inheritance appends list nodes rather than
              replacing them, so anything listed on the base is added to each child's own metal

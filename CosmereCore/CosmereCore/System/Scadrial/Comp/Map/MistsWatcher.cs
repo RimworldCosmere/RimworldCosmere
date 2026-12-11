@@ -1,5 +1,6 @@
 ﻿using Cosmere.Core;
 using Cosmere.Core.Util;
+using Cosmere.System.Scadrial.Incident;
 using Cosmere.System.Scadrial.Settings;
 using Cosmere.System.Scadrial.Util;
 using RimWorld;
@@ -16,7 +17,8 @@ public class MistsWatcher(Verse.Map map) : MapComponent(map) {
     private int mistsStartTick;
     private int nextMistsStartTick = -1;
 
-    private static bool Enabled {
+    /// <summary>Gets whether the mists are turned on in the mod settings and present on this world.</summary>
+    public static bool Enabled {
         get {
             if (!Mod.EnableMists) return false;
 
@@ -38,7 +40,7 @@ public class MistsWatcher(Verse.Map map) : MapComponent(map) {
         int currentTick = Find.TickManager.TicksGame;
 
         if (!mistsActive && currentTick >= nextMistsStartTick) {
-            StartMists(map);
+            StartMists();
         }
 
         if (!mistsActive) return;
@@ -71,7 +73,8 @@ public class MistsWatcher(Verse.Map map) : MapComponent(map) {
         }
     }
 
-    private void StartMists(Verse.Map map) {
+    /// <summary>Brings the mists in tonight, and rolls for a wild mistwraith to come with them.</summary>
+    public void StartMists() {
         mistsActive = true;
         int currentTick = Find.TickManager.TicksGame;
         lastMistsStartTick = currentTick;
@@ -89,6 +92,16 @@ public class MistsWatcher(Verse.Map map) : MapComponent(map) {
                 TargetInfo.Invalid
             );
         }
+
+        TryBringMistwraith();
+    }
+
+    private void TryBringMistwraith() {
+        IncidentDef incident = IncidentDefOf.Cosmere_Scadrial_Incident_MistwraithWanders;
+        MistwraithArrivalConfig config = incident.GetModExtension<MistwraithArrivalConfig>();
+        if (!Rand.Chance(config.chancePerNight)) return;
+
+        incident.Worker.TryExecute(StorytellerUtility.DefaultParmsNow(incident.category, map));
     }
 
     private void ScheduleNextMists() {

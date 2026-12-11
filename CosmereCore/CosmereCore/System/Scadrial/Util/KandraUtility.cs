@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Cosmere.Core;
+using Cosmere.System.Scadrial.Gene;
 using Cosmere.System.Scadrial.Hemalurgy;
 using Cosmere.System.Scadrial.Hemalurgy.Hediff;
 using Cosmere.System.Scadrial.Kandra;
@@ -22,6 +23,77 @@ public static class KandraUtility {
 
     public static bool IsKandra(Pawn? pawn) {
         return pawn?.genes?.Xenotype?.defName == KandraXenotype;
+    }
+
+    public static bool IsMistwraith(Pawn? pawn) {
+        if (pawn == null) return false;
+        if (pawn.def == ThingDefOf.Cosmere_Scadrial_Race_Mistwraith) return true;
+
+        return pawn.health?.hediffSet?.HasHediff(HediffDefOf.Cosmere_Scadrial_Hediff_Mistwraith) == true;
+    }
+
+    private static readonly FloatRange WokenBodyYears = new FloatRange(20f, 35f);
+
+    /// <summary>
+    ///     Replaces a mistwraith animal with a new tenth-generation kandra colonist. It takes the name the
+    ///     player gave the animal. With only a numbered name, the player names it the way a newborn is named.
+    /// </summary>
+    /// <returns>The new kandra, spawned where the mistwraith stood.</returns>
+    public static Pawn WakeMistwraith(Pawn mistwraith, HediffDef blessing) {
+        Map map = mistwraith.MapHeld;
+        IntVec3 cell = mistwraith.PositionHeld;
+
+        PawnGenerationRequest request = new PawnGenerationRequest(
+            DefDatabase<PawnKindDef>.GetNamed("Cosmere_Scadrial_PawnKind_Scadrian"),
+            Faction.OfPlayer,
+            forceGenerateNewPawn: true,
+            developmentalStages: DevelopmentalStage.Adult
+        );
+        request.ExcludeBiologicalAgeRange = null;
+        request.BiologicalAgeRange = WokenBodyYears;
+        if (mistwraith.gender != Gender.None) request.FixedGender = mistwraith.gender;
+
+        Pawn kandra = PawnGenerator.GeneratePawn(request);
+
+        bool askForName = true;
+        if (mistwraith.Name is NameSingle { Numerical: false, Name.Length: > 0 } animalName
+            && kandra.Name is NameTriple generated) {
+            kandra.Name = new NameTriple(animalName.Name, animalName.Name, generated.Last);
+            askForName = false;
+        }
+
+        HemalurgicChargeUtility.RemoveAllPowers(kandra);
+        kandra.TryGetComp<Core.Comp.Thing.DormantConnection>()?.Clear();
+
+        if (kandra.story != null) {
+            kandra.story.Childhood = DefDatabase<BackstoryDef>.GetNamed("Cosmere_Scadrial_Backstory_Kandra_Childhood");
+            kandra.story.Adulthood = DefDatabase<BackstoryDef>.GetNamed("Cosmere_Scadrial_Backstory_Kandra_Adulthood");
+            kandra.Notify_DisabledWorkTypesChanged();
+        }
+
+        Become(kandra, blessing);
+
+        KandraHeritage? heritage = kandra.genes?.GetFirstGeneOfType<KandraHeritage>();
+        if (heritage != null) {
+            heritage.SetGeneration(KandraHeritage.Latest);
+            kandra.ageTracker.AgeChronologicalTicks = (long)(heritage.ChronologicalYears * GenDate.TicksPerYear);
+        }
+
+        KandraMind.Clear(kandra, alsoSkills: true);
+
+        mistwraith.relations?.ClearAllRelations();
+        if (mistwraith.Spawned) mistwraith.DeSpawn();
+        if (!mistwraith.Destroyed) mistwraith.Destroy();
+        if (Find.WorldPawns.Contains(mistwraith)) Find.WorldPawns.RemoveAndDiscardPawnViaGC(mistwraith);
+
+        GenSpawn.Spawn(kandra, cell, map);
+
+        if (askForName) {
+            kandra.babyNamingDeadline = Find.TickManager.TicksGame + GenDate.TicksPerDay;
+            Find.WindowStack.Add(kandra.NamePawnDialog());
+        }
+
+        return kandra;
     }
 
     /// <summary>Gets every Blessing there is, in the order the Contract ranks them.</summary>
@@ -198,14 +270,14 @@ public static class KandraUtility {
             return;
         }
 
-        pawn.genes.SetXenotype(kandra);
-
         Hediff? mistwraith = pawn.health?.hediffSet?.GetFirstHediffOfDef(
             HediffDefOf.Cosmere_Scadrial_Hediff_Mistwraith
         );
         if (mistwraith != null) pawn.health?.RemoveHediff(mistwraith);
 
         GiveBlessing(pawn, blessing);
+
+        pawn.genes.SetXenotype(kandra);
 
         // records the kandra's own body now, so Revert always has somewhere to go back to, even after eating a corpse.
         pawn.TryGetComp<CompKandraForms>()?.RememberTrueBody();
@@ -228,25 +300,16 @@ public static class KandraUtility {
         ReconcileSpikes(pawn);
     }
 
-    /// <summary>Grey, wet and roughly upright. Placeholder until the art lands.</summary>
-    private static readonly UnityEngine.Color MistwraithGrey = new UnityEngine.Color(0.58f, 0.60f, 0.58f);
-
-    /// <summary>
-    ///     Drops whatever shape the kandra was holding and leaves the thing underneath.
-    /// </summary>
-    /// <remarks>
-    ///     Holding a face takes a whole mind. With one spike or none there is not enough left to
-    ///     do it, so the borrowed body goes whether the player wanted it to or not. The look is a
-    ///     recolour for now; a mistwraith needs its own art before this is finished.
-    /// </remarks>
+    /// <summary>Drops whatever shape the kandra was holding and leaves the mistwraith underneath.</summary>
     public static void WearMistwraithShape(Pawn pawn) {
         KandraShapeshift.Revert(pawn);
+        RedrawEverywhere(pawn);
+    }
 
-        if (pawn.story == null) return;
-
-        pawn.story.skinColorOverride = MistwraithGrey;
-        pawn.story.hairDef = HairDefOf.Bald;
+    private static void RedrawEverywhere(Pawn pawn) {
         pawn.Drawer?.renderer?.SetAllGraphicsDirty();
+        PortraitsCache.SetDirty(pawn);
+        GlobalTextureAtlasManager.TryMarkPawnFrameSetDirty(pawn);
     }
 
     /// <summary>Puts the pair in, so the rest of hemalurgy can see them.</summary>
@@ -347,6 +410,7 @@ public static class KandraUtility {
             // a repaired kandra picks its old face back up, so recovery doesn't read as a different person walking in.
             if (worn != null) KandraShapeshift.Wear(pawn, worn);
 
+            RedrawEverywhere(pawn);
             return;
         }
 

@@ -17,7 +17,7 @@
                 <bodyGraphicData>
                     <texPath>Things/Pawn/Animal/Spren/{{defName sprenType}}</texPath>
                     <graphicClass>Graphic_Single</graphicClass>
-                    <drawSize>1</drawSize>
+                    <drawSize>0.7</drawSize>
                     <shadowData><volume>(0, 0, 0)</volume></shadowData>
                 </bodyGraphicData>
             </li>

@@ -14,6 +14,9 @@ public static class PawnKindDefOf {
     [MayRequire("Cosmere.Scadrial")]
     public static PawnKindDef Cosmere_Scadrial_PawnKind_GoldShadow;
 
+    [MayRequire("Cosmere.Scadrial")]
+    public static PawnKindDef Cosmere_Scadrial_Mistwraith;
+
     static PawnKindDefOf() {
         DefOfHelper.EnsureInitializedInCtor(typeof(PawnKindDefOf));
     }

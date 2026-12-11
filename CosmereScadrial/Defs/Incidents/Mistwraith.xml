@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Fired by the mists, never by the storyteller. -->
+  <IncidentDef>
+    <defName>Cosmere_Scadrial_Incident_MistwraithWanders</defName>
+    <label>a mistwraith wanders in</label>
+    <category>Misc</category>
+    <targetTags><li>Map_PlayerHome</li></targetTags>
+    <workerClass>Cosmere.System.Scadrial.Incident.Worker.IncidentWorker_MistwraithWanders</workerClass>
+    <baseChance>0</baseChance>
+    <letterDef>NeutralEvent</letterDef>
+    <letterLabel>Mistwraith</letterLabel>
+    <letterText>Something came in with the mists. A mistwraith creeps along the ground, translucent muscle wrapped around bones that belonged to something else. It feeds on what has already died and leaves the living alone until they hurt it.\n\nA mistwraith is a kandra that never woke. Without a Blessing it has no mind of its own, only habit and hunger.\n\nTame it, and a Blessing set into its flesh can wake it into a kandra.</letterText>
+    <modExtensions>
+      <li Class="Cosmere.System.Scadrial.Incident.MistwraithArrivalConfig">
+        <chancePerNight>0.125</chancePerNight>
+        <maxWildPerMap>1</maxWildPerMap>
+      </li>
+    </modExtensions>
+  </IncidentDef>
+
+</Defs>

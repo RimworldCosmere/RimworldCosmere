@@ -1,4 +1,5 @@
 using System.Text;
+using Cosmere.Core.Util;
 using InterstellarFramework.SystemView;
 using RimWorld;
 using Verse;
@@ -30,9 +31,10 @@ public abstract class CosmereQuickstartBase : AbstractQuickstart {
     public virtual ScenarioDef SystemScenario =>
         ScenarioSystemExtension.SystemOf(scenario) != null ? scenario : CosmereQuicktest.CrashlandedScenario;
 
-    /// <summary>Seeds the Create System draft from <see cref="SystemScenario" />, so the colony starts on that system's planet.</summary>
+    /// <summary>Seeds the Create System draft from <see cref="SystemScenario" />, and settles the default Shards when <see cref="Shards" /> has any.</summary>
     public override void PreGenerateWorld() {
         SystemDraftComponent.SeedFrom(SystemScenario);
+        if (Shards.Count > 0) ShardUtility.Shards?.SettleDefaultShards();
     }
 
     /// <summary>

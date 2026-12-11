@@ -1,12 +1,13 @@
 using Concord;
+using Cosmere.Core.Util;
 using InterstellarFramework.SystemView;
 using RimWorld;
 
 namespace Cosmere.Core.Patch;
 
 /// <summary>
-///     Seeds the star system draft for a dev quicktest, which builds its game and world in one
-///     call with no page to seed it.
+///     Seeds the star system draft for a dev quicktest and settles its default Shards, since the
+///     quicktest enables the Shards picked in its dialog instead.
 /// </summary>
 [Patch]
 public abstract class QuicktestSystemPatch : Scenario {
@@ -23,5 +24,6 @@ public abstract class QuicktestSystemPatch : Scenario {
 
         PendingScenario = null;
         SystemDraftComponent.SeedFrom(scenario);
+        ShardUtility.Shards?.SettleDefaultShards();
     }
 }

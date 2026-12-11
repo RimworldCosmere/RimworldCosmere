@@ -1,4 +1,8 @@
+using System;
 using System.Collections.Generic;
+using Cosmere.Core.Comp.Game;
+using Cosmere.Core.Def;
+using Cosmere.Core.UI;
 using Cosmere.Pickle.Lookup;
 using InterstellarFramework.SystemView;
 using RimWorks.Pickle;
@@ -35,6 +39,74 @@ public static class StartPageSteps {
             () => $"the chain is {Describe(chain)}");
     }
 
+    /// <summary>Opens the start page in the running game, the way a new game opens it.</summary>
+    /// <param name="ctx">The scenario's context.</param>
+    [When("the start page opens")]
+    public static void OpenInGame(PickleContext ctx) {
+        CosmereLookup.RequireShards(ctx);
+        new Page_CosmereStart().PreOpen();
+    }
+
+    /// <summary>Starts a new game on a scenario, opens its start page and remembers the Shards the page lists.</summary>
+    /// <param name="ctx">The scenario's context.</param>
+    /// <param name="scenario">The ScenarioDef the new game starts with.</param>
+    [When("the start page opens for the scenario {string}")]
+    public static void OpenForScenario(PickleContext ctx, string scenario) {
+        ScenarioDef def = CosmereLookup.RequireDef<ScenarioDef>(scenario);
+        Game? before = Current.Game;
+        try {
+            Current.Game = new Game { InitData = new GameInitData(), Scenario = def.scenario };
+            def.scenario.PreConfigure();
+
+            Page? start = null;
+            for (Page? page = def.scenario.GetFirstConfigPage(); page != null; page = page.next) {
+                if (page is Page_CosmereStart) start = page;
+            }
+
+            ctx.Require(start != null, $"the scenario '{scenario}' does not offer the start page");
+            start!.PreOpen();
+
+            ListedShards listed = new ListedShards();
+            listed.Names.AddRange(Current.Game.GetComponent<Shards>().enabledShards.Keys);
+            ctx.Set(listed);
+        } finally {
+            Current.Game = before;
+        }
+    }
+
+    /// <summary>Asserts the start page lists a Shard when it opens.</summary>
+    /// <param name="ctx">The scenario's context.</param>
+    /// <param name="shardName">The ShardDef expected on the page.</param>
+    [Then("the start page lists the shard {string}")]
+    public static void AssertListed(PickleContext ctx, string shardName) {
+        AssertListing(ctx, shardName, true);
+    }
+
+    /// <summary>Asserts the start page does not list a Shard when it opens.</summary>
+    /// <param name="ctx">The scenario's context.</param>
+    /// <param name="shardName">The ShardDef expected off the page.</param>
+    [Then("the start page does not list the shard {string}")]
+    public static void AssertNotListed(PickleContext ctx, string shardName) {
+        AssertListing(ctx, shardName, false);
+    }
+
+    private static void AssertListing(PickleContext ctx, string shardName, bool wanted) {
+        CosmereLookup.RequireDef<ShardDef>(shardName);
+        ListedShards listed;
+        try {
+            listed = ctx.Get<ListedShards>();
+        } catch (InvalidOperationException) {
+            ctx.Require(false, "the start page never opened; run 'the start page opens for the scenario' first");
+            return;
+        }
+
+        CosmereLookup.AssertThat(
+            ctx,
+            listed.Names.Contains(shardName) == wanted,
+            wanted ? $"the start page should list the shard '{shardName}'" : $"the start page should not list the shard '{shardName}'",
+            () => $"it lists {(listed.Names.Count == 0 ? "no Shard" : string.Join(", ", listed.Names))}");
+    }
+
     private static List<Page> ChainOf(ScenarioDef scenario) {
         Game? before = Current.Game;
         try {
@@ -58,5 +130,9 @@ public static class StartPageSteps {
         }
 
         return string.Join(" > ", names);
+    }
+
+    private sealed class ListedShards {
+        public List<string> Names { get; } = [];
     }
 }

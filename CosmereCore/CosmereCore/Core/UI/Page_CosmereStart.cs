@@ -22,9 +22,16 @@ public class Page_CosmereStart : Page {
 
     private static readonly Color LabelColor = new Color(0.86f, 0.79f, 0.62f);
     private static readonly Color DividerColor = new Color(1f, 1f, 1f, 0.12f);
+    private static readonly Color ValueColor = new Color(1f, 1f, 1f);
 
     /// <inheritdoc />
     public override string PageTitle => "CC_StartPage_Title".Translate();
+
+    /// <summary>Enables the default Shards of the start planet's world, so the page shows them when it opens.</summary>
+    public override void PreOpen() {
+        base.PreOpen();
+        ShardUtility.Shards?.EnableDefaultShards(WorldUtility.ForStartPlanet(), ScenarioDefUtility.CurrentEra);
+    }
 
     /// <inheritdoc />
     public override void DoWindowContents(Rect inRect) {
@@ -78,7 +85,7 @@ public class Page_CosmereStart : Page {
             Widgets.Label(text.BottomHalf(), description.Truncate(text.width));
         }
 
-        using (new TextBlock(GameFont.Small, TextAnchor.MiddleRight, Color.white)) {
+        using (new TextBlock(GameFont.Small, TextAnchor.MiddleRight, ValueColor)) {
             Widgets.Label(valueRect, value.Truncate(valueRect.width));
         }
 

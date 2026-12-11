@@ -145,6 +145,9 @@
       </parts>
     </scenario>
     <modExtensions>
+      <li Class="InterstellarFramework.SystemView.ScenarioSystemExtension">
+        <system>Cosmere_Roshar_System</system>
+      </li>
       <li Class="Cosmere.Core.DefModExtension.Shards">
         <shards>
           <li>Honor</li>

@@ -1,6 +1,7 @@
 using System;
 using Cosmere.Core.Comp.Game;
 using Cosmere.Core.Quest;
+using RimWorld;
 using Verse;
 
 namespace Cosmere.Core.Quickstart;
@@ -24,6 +25,9 @@ public static class CosmereQuicktest {
         "Cultivation",
         "Autonomy",
     ];
+
+    /// <summary>Gets Cosmere's Crashlanded, which starts in the unnamed planet's system.</summary>
+    public static ScenarioDef CrashlandedScenario => DefDatabase<ScenarioDef>.GetNamed("Cosmere_Scenario_Crashlanded");
 
     private static IReadOnlyList<string> pending = [];
 

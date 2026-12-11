@@ -196,6 +196,9 @@
       </parts>
     </scenario>
     <modExtensions>
+      <li Class="InterstellarFramework.SystemView.ScenarioSystemExtension">
+        <system>Cosmere_Scadrial_System</system>
+      </li>
       <li Class="Cosmere.Core.DefModExtension.Shards">
         <shards>
           <li>Harmony</li>

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cosmere.Core.Comp.Game;
 using Cosmere.Core.Def;
+using RimWorld.Planet;
 using Verse;
 
 namespace Cosmere.Core.Util;
@@ -30,6 +31,37 @@ public static class FeatureUtility {
         if (current.crossWorld) return IsChosen(feature);
 
         return feature.world == null || feature.world == current;
+    }
+
+    /// <summary>Whether the feature runs on this map. A map on no world runs only features bound to no world.</summary>
+    /// <returns>True when the feature's Shards are enabled and the map's world allows it.</returns>
+    public static bool IsActive(CosmereFeatureDef? feature, Map? map) {
+        return IsActiveOn(feature, WorldUtility.For(map));
+    }
+
+    /// <summary>Whether the feature runs where this pawn is. A pawn on no world runs only features bound to no world.</summary>
+    /// <returns>True when the feature's Shards are enabled and the pawn's world allows it.</returns>
+    public static bool IsActive(CosmereFeatureDef? feature, Pawn? pawn) {
+        return IsActiveOn(feature, WorldUtility.For(pawn));
+    }
+
+    /// <summary>Whether the feature runs on this tile. A tile on no world runs only features bound to no world.</summary>
+    /// <returns>True when the feature's Shards are enabled and the tile's world allows it.</returns>
+    public static bool IsActive(CosmereFeatureDef? feature, PlanetTile tile) {
+        return IsActiveOn(feature, WorldUtility.For(tile));
+    }
+
+    private static bool IsActiveOn(CosmereFeatureDef? feature, CosmereWorldDef? here) {
+        if (feature == null) return false;
+
+        if (feature.anyOfShards.Count > 0 && !ShardUtility.AreAnyEnabled(feature.anyOfShards.ToArray())) {
+            return false;
+        }
+
+        if (here == null) return feature.world == null;
+        if (here.crossWorld) return IsChosen(feature);
+
+        return feature.world == null || feature.world == here;
     }
 
     /// <summary>Whether the player has this switched on, defaulting to the def's own answer.</summary>

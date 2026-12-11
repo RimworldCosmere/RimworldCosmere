@@ -66,6 +66,25 @@ public static class SystemSteps {
             () => $"its planet is '{def.planet?.defName ?? "none"}'");
     }
 
+    /// <summary>Reads the layers on the PlanetDef. A layer dropped at load by its MayRequire is not there.</summary>
+    [Then("the planet {string} has the layer {string}")]
+    public static void AssertPlanetHasLayer(PickleContext ctx, string planet, string layer) {
+        BodyDef def = RequireBody(planet);
+        ctx.Require(def is PlanetDef, $"'{planet}' is a {def.GetType().Name}, not a planet");
+        List<PlanetLayerSpec> layers = ((PlanetDef)def).layers;
+
+        bool found = false;
+        for (int i = 0; i < layers.Count; i++) {
+            if (layers[i].layerDef == layer) found = true;
+        }
+
+        CosmereLookup.AssertThat(
+            ctx,
+            found,
+            $"planet '{planet}' should have the layer '{layer}'",
+            () => DescribeSettling(def));
+    }
+
     private static BodyDef RequireBody(string defName) {
         return BodyDef.Named<BodyDef>(defName)
             ?? throw new InvalidOperationException($"no BodyDef named '{defName}'");

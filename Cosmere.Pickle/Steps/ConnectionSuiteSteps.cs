@@ -164,6 +164,8 @@ public class ConnectionSuiteSteps {
         ctx.Require(Current.Game != null, "no game is loaded, so this save has no world to set");
         CosmereWorldDef world = CosmereLookup.RequireDef<CosmereWorldDef>(worldName);
         WorldUtility.Set(world);
+        ctx.Require(world.planet != null, $"the world '{worldName}' has no planet for the colony to move to");
+        WorldSteps.SwapColonyPlanet(ctx, world.planet!);
 
         ctx.Require(
             WorldUtility.Primary == world,

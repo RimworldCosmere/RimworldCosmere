@@ -41,3 +41,7 @@ Feature: the Rosharan star system
   Scenario: the world Roshar is on the Rosharan planet
     Then the world "Roshar" is on the planet "Cosmere_Roshar_Planet"
     Then no errors were logged
+
+  Scenario: Roshar has the vanilla orbit layer a start planet needs
+    Then the planet "Cosmere_Roshar_Planet" has the layer "Orbit"
+    Then no errors were logged

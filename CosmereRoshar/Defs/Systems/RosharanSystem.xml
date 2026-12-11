@@ -85,6 +85,15 @@
     <description>The second rocky planet from the sun, circled by three moons.</description>
     <distanceAu>1</distanceAu>
     <periodDays>60</periodDays>
+    <layers Inherit="False">
+      <li>
+        <layerDef>ISF_PlanetSurface</layerDef>
+        <subdivisions>10</subdivisions>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>Orbit</layerDef>
+      </li>
+    </layers>
     <config>
       <radius>1</radius>
       <composition>ISF_Rocky</composition>

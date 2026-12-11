@@ -124,6 +124,9 @@
       </parts>
     </scenario>
     <modExtensions>
+      <li Class="InterstellarFramework.SystemView.ScenarioSystemExtension">
+        <system>Cosmere_UnnamedPlanet_System</system>
+      </li>
       <li Class="Cosmere.Core.DefModExtension.Shards">
         <shards>
           <li>Ruin</li>

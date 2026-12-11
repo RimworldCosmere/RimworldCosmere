@@ -1,8 +1,13 @@
 using System.Collections.Generic;
 using Cosmere.Core.Comp.Game;
 using Cosmere.Core.Def;
+using InterstellarFramework.Planets;
+using InterstellarFramework.SystemView;
+using InterstellarFramework.SystemView.Data;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
+using SystemBodyDef = InterstellarFramework.SystemView.BodyDef;
 
 namespace Cosmere.Core.Util;
 
@@ -19,6 +24,67 @@ public static class WorldUtility {
 
     /// <summary>Gets the save's world, or null before one has been chosen.</summary>
     public static CosmereWorldDef? Primary => Component?.primary;
+
+    private static readonly HashSet<int> MapsReportedWithoutPlanetDef = [];
+
+    /// <summary>The world a map is on. Null when its planet belongs to no world.</summary>
+    /// <returns>The world whose planet holds the map, or null for a null map or a planet no world points at.</returns>
+    public static CosmereWorldDef? For(Map? map) {
+        if (map == null) return null;
+
+        Planet? planet = PlanetContext.For(map);
+        if (planet != null && planet.def == null && map.IsPlayerHome && MapsReportedWithoutPlanetDef.Add(map.uniqueID)) {
+            Log.Error($"WorldUtility: the colony map {map} is on a planet with no def. The start was never seeded with a star system.");
+        }
+
+        return planet != null ? For(planet) : For(map.Tile);
+    }
+
+    /// <summary>
+    ///     The world a pawn is on: the map holding them, else the tile of their caravan. A pawn on
+    ///     neither, such as a world pawn or one in transit, has no world.
+    /// </summary>
+    /// <returns>The world the pawn is on, or null when the pawn is on no map and in no caravan.</returns>
+    public static CosmereWorldDef? For(Pawn? pawn) {
+        if (pawn == null) return null;
+        if (pawn.MapHeld != null) return For(pawn.MapHeld);
+
+        Caravan? caravan = pawn.GetCaravan();
+        return caravan != null ? For(caravan.Tile) : null;
+    }
+
+    /// <summary>
+    ///     The world a tile is on. While the home planet generates, nothing is installed yet, so
+    ///     the start planet of the draft answers instead.
+    /// </summary>
+    /// <returns>The world of the tile's planet, or null when the tile is on no planet or the planet belongs to no world.</returns>
+    public static CosmereWorldDef? For(PlanetTile tile) {
+        Planet? planet = PlanetContext.For(tile);
+        if (planet != null) return For(planet);
+        if (PlanetContext.Home != null) return null;
+
+        SystemDraft? draft = SystemDraftComponent.Active;
+        if (draft == null || draft.StartIndex < 0 || draft.StartIndex >= draft.Entries.Count) return null;
+
+        return ForPlanetDef(SystemBodyDef.Named<PlanetDef>(draft.Entries[draft.StartIndex].defName));
+    }
+
+    /// <summary>The world a planet is. Null for a planet with no def, or one no world points at.</summary>
+    /// <returns>The world whose <see cref="CosmereWorldDef.planet" /> is the planet's def, or null.</returns>
+    public static CosmereWorldDef? For(Planet? planet) {
+        return ForPlanetDef(planet?.def);
+    }
+
+    private static CosmereWorldDef? ForPlanetDef(PlanetDef? def) {
+        if (def == null) return null;
+
+        List<CosmereWorldDef> worlds = DefDatabase<CosmereWorldDef>.AllDefsListForReading;
+        for (int i = 0; i < worlds.Count; i++) {
+            if (worlds[i].planet == def) return worlds[i];
+        }
+
+        return null;
+    }
 
     /// <summary>Gets every world whose mod is loaded, in author-declared order.</summary>
     public static List<CosmereWorldDef> All {
@@ -64,6 +130,24 @@ public static class WorldUtility {
         return current == world || current.crossWorld;
     }
 
+    /// <summary>Whether content of <paramref name="world" /> runs on this map.</summary>
+    /// <returns>True when the map is on that world or on the cross-world planet. False when either world is null.</returns>
+    public static bool IsActive(CosmereWorldDef? world, Map? map) {
+        return IsActiveOn(world, For(map));
+    }
+
+    /// <summary>Whether content of <paramref name="world" /> runs where this pawn is.</summary>
+    /// <returns>True when the pawn is on that world or on the cross-world planet. False when either world is null.</returns>
+    public static bool IsActive(CosmereWorldDef? world, Pawn? pawn) {
+        return IsActiveOn(world, For(pawn));
+    }
+
+    /// <summary>Whether content of <paramref name="world" /> runs on this tile.</summary>
+    /// <returns>True when the tile is on that world or on the cross-world planet. False when either world is null.</returns>
+    public static bool IsActive(CosmereWorldDef? world, PlanetTile tile) {
+        return IsActiveOn(world, For(tile));
+    }
+
     /// <summary>
     ///     Whether a phenomenon should occur: you must be on its world, and at least one Shard
     ///     it belongs to must exist.
@@ -77,6 +161,10 @@ public static class WorldUtility {
     /// <returns>True when the world's content should run and at least one of those Shards exists in the save.</returns>
     public static bool IsActive(CosmereWorldDef? world, params ShardDef[] anyOf) {
         return IsActive(world) && ShardUtility.AreAnyEnabled(anyOf);
+    }
+
+    private static bool IsActiveOn(CosmereWorldDef? world, CosmereWorldDef? here) {
+        return world != null && here != null && (here == world || here.crossWorld);
     }
 
     /// <summary>The world a xenotype is born to, for the ancestry floor. Null when it is nobody's.</summary>

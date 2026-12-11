@@ -483,7 +483,7 @@ public class SurgebindingSteps {
         ctx.Require(
             started,
             $"the game refused to offer '{questDefName}' to '{nickname}'. a capstone only starts from " +
-            $"NotFired, and this one is {manager.BuildWorldState(pawn).StateOf(def.defName)}");
+            $"NotFired, and this one is {manager.BuildWorldState(pawn.Map, pawn).StateOf(def.defName)}");
     }
 
     /// <summary>Accepts an offered capstone, which enables its first stage's objective.</summary>
@@ -554,7 +554,7 @@ public class SurgebindingSteps {
     public static void AssertNotBurned(PickleContext ctx, string questDefName, string nickname) {
         Pawn pawn = CosmereLookup.RequirePawn(ctx, nickname);
         CosmereQuestDef def = CosmereLookup.RequireDef<CosmereQuestDef>(questDefName);
-        QuestWorldState state = RequireQuestManager(ctx).BuildWorldState(pawn);
+        QuestWorldState state = RequireQuestManager(ctx).BuildWorldState(pawn.MapHeld ?? Find.AnyPlayerHomeMap, pawn);
 
         CosmereLookup.AssertThat(
             ctx,

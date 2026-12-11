@@ -45,8 +45,13 @@ public class CosmereQuestManager : GameComponent {
 
     public CosmereQuestManager(Verse.Game game) { }
 
-    public QuestWorldState BuildWorldState() {
-        Cosmere.Core.Def.CosmereWorldDef? world = WorldUtility.For(Find.AnyPlayerHomeMap);
+    /// <summary>
+    ///     The snapshot a quest is judged against, read for one map and optionally narrowed to one
+    ///     pawn. Hediffs are flattened to defNames so the prereqs stay free of Verse types.
+    /// </summary>
+    /// <returns>The snapshot with the map's world, plus the pawn's id and hediff defNames when a pawn is given.</returns>
+    public QuestWorldState BuildWorldState(Verse.Map map, Pawn? subject = null) {
+        Cosmere.Core.Def.CosmereWorldDef? world = WorldUtility.For(map);
 
         QuestWorldState state = new QuestWorldState {
             currentTick = Find.TickManager.TicksGame,
@@ -100,16 +105,6 @@ public class CosmereQuestManager : GameComponent {
             if (def != null) state.presentFactions.Add(def.defName);
         }
 
-        return state;
-    }
-
-    /// <summary>
-    ///     The same snapshot, narrowed to one pawn. Hediffs are flattened to defNames so the
-    ///     prereqs stay free of Verse types.
-    /// </summary>
-    /// <returns>The world snapshot, with the pawn's id and hediff defNames added when a pawn is given.</returns>
-    public QuestWorldState BuildWorldState(Pawn? subject) {
-        QuestWorldState state = BuildWorldState();
         if (subject == null) return state;
 
         state.subjectPawnId = subject.thingIDNumber;
@@ -131,7 +126,7 @@ public class CosmereQuestManager : GameComponent {
     /// </summary>
     /// <returns>A Threat quest drawn by weight, or null when none is deliverable right now.</returns>
     public CosmereQuestDef? PickThreat(Verse.Map map) {
-        QuestWorldState state = BuildWorldState();
+        QuestWorldState state = BuildWorldState(map);
 
         List<CosmereQuestDef> defs = DefDatabase<CosmereQuestDef>.AllDefsListForReading;
         List<CosmereQuestDef> eligible = [];
@@ -157,7 +152,7 @@ public class CosmereQuestManager : GameComponent {
     }
 
     public CosmereQuestDef? PickWeighted(Verse.Map map) {
-        QuestWorldState state = BuildWorldState();
+        QuestWorldState state = BuildWorldState(map);
 
         List<CosmereQuestDef> defs = DefDatabase<CosmereQuestDef>.AllDefsListForReading;
         List<QuestCandidate> candidates = new List<QuestCandidate>(defs.Count);

@@ -78,7 +78,7 @@ public static class GeneratedPawnSteps {
 
         Pawn pawn = PawnGenerator.GeneratePawn(PawnKindDefOf.Colonist, Faction.OfPlayer);
         try {
-            return CosmereQuestEligibility.IsEligible(def.ToCandidate(), manager!.BuildWorldState(pawn));
+            return CosmereQuestEligibility.IsEligible(def.ToCandidate(), manager!.BuildWorldState(pawn.MapHeld ?? Find.AnyPlayerHomeMap, pawn));
         } finally {
             Find.WorldPawns.PassToWorld(pawn, PawnDiscardDecideMode.Discard);
         }

@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <InterstellarFramework.SystemView.SystemDef>
+    <defName>Cosmere_Roshar_System</defName>
+    <label>Rosharan system</label>
+    <description>One sun, three rocky planets, ten gas giants. Roshar is the second planet out, and three moons circle it.</description>
+    <targetIsfVersion>1</targetIsfVersion>
+    <defaultName>Rosharan system</defaultName>
+    <seedSalt>roshar</seedSalt>
+    <rootMass>1</rootMass>
+    <startsOn>Cosmere_Roshar_Planet</startsOn>
+  </InterstellarFramework.SystemView.SystemDef>
+
+  <InterstellarFramework.SystemView.StarDef>
+    <defName>Cosmere_Roshar_Star</defName>
+    <label>Rosharan sun</label>
+    <description>The sun of the Rosharan system.</description>
+    <system>Cosmere_Roshar_System</system>
+    <fixedAt>(0, 0)</fixedAt>
+    <spectralType>G</spectralType>
+    <temperatureK>5772</temperatureK>
+    <solarRadii>1</solarRadii>
+    <luminosity>1</luminosity>
+    <mass>1</mass>
+    <color>(1, 0.96, 0.89)</color>
+  </InterstellarFramework.SystemView.StarDef>
+
+  <InterstellarFramework.Planets.PlanetDef Name="Cosmere_Roshar_BodyBase" Abstract="True">
+    <system>Cosmere_Roshar_System</system>
+    <parent>Cosmere_Roshar_Star</parent>
+    <targetIsfVersion>1</targetIsfVersion>
+    <startsAt>Detected</startsAt>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef Name="Cosmere_Roshar_RockyBase" ParentName="Cosmere_Roshar_BodyBase" Abstract="True">
+    <layers>
+      <li>
+        <layerDef>ISF_PlanetSurface</layerDef>
+        <subdivisions>10</subdivisions>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>ISF_PlanetOrbit</layerDef>
+      </li>
+    </layers>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef Name="Cosmere_Roshar_GasGiantBase" ParentName="Cosmere_Roshar_BodyBase" Abstract="True">
+    <band>Outer</band>
+    <description>One of the ten gas giants beyond Braize. There is no ground to stand on.</description>
+    <layers>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>ISF_PlanetOrbit</layerDef>
+        <settlementDensity>0.02</settlementDensity>
+      </li>
+    </layers>
+    <config>
+      <radius>9</radius>
+      <composition>ISF_GasGiant</composition>
+      <density>0.2</density>
+      <dayLengthHours>10</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_RockyBase">
+    <defName>Cosmere_Roshar_Body_Ashyn</defName>
+    <band>Inner</band>
+    <order>1</order>
+    <label>Ashyn</label>
+    <description>The innermost of the three rocky planets, closer to the sun than Roshar.</description>
+    <distanceAu>0.7</distanceAu>
+    <eccentricity>0.02</eccentricity>
+    <config>
+      <radius>0.9</radius>
+      <composition>ISF_Rocky</composition>
+      <atmosphere>1</atmosphere>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_RockyBase">
+    <defName>Cosmere_Roshar_Planet</defName>
+    <band>Habitable</band>
+    <order>2</order>
+    <label>Roshar</label>
+    <description>The second rocky planet from the sun, circled by three moons.</description>
+    <distanceAu>1</distanceAu>
+    <periodDays>60</periodDays>
+    <config>
+      <radius>1</radius>
+      <composition>ISF_Rocky</composition>
+      <density>1</density>
+      <atmosphere>1</atmosphere>
+      <dayLengthHours>24</dayLengthHours>
+      <seasonOffsetDays>0</seasonOffsetDays>
+      <axialTiltDegrees>23</axialTiltDegrees>
+      <tidallyLocked>false</tidallyLocked>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_RockyBase">
+    <defName>Cosmere_Roshar_Body_Braize</defName>
+    <band>Outer</band>
+    <order>3</order>
+    <label>Braize</label>
+    <description>The third rocky planet, farther from the sun than Roshar.</description>
+    <distanceAu>1.6</distanceAu>
+    <eccentricity>0.04</eccentricity>
+    <config>
+      <radius>0.8</radius>
+      <composition>ISF_Rocky</composition>
+      <atmosphere>1</atmosphere>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant1</defName>
+    <order>4</order>
+    <label>gas giant 1</label>
+    <distanceAu>3</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant2</defName>
+    <order>5</order>
+    <label>gas giant 2</label>
+    <distanceAu>4.5</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant3</defName>
+    <order>6</order>
+    <label>gas giant 3</label>
+    <distanceAu>6</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant4</defName>
+    <order>7</order>
+    <label>gas giant 4</label>
+    <distanceAu>8</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant5</defName>
+    <order>8</order>
+    <label>gas giant 5</label>
+    <distanceAu>10</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant6</defName>
+    <order>9</order>
+    <label>gas giant 6</label>
+    <distanceAu>13</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant7</defName>
+    <order>10</order>
+    <label>gas giant 7</label>
+    <distanceAu>16</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant8</defName>
+    <order>11</order>
+    <label>gas giant 8</label>
+    <distanceAu>20</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant9</defName>
+    <order>12</order>
+    <label>gas giant 9</label>
+    <distanceAu>25</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_GasGiantBase">
+    <defName>Cosmere_Roshar_Body_GasGiant10</defName>
+    <order>13</order>
+    <label>gas giant 10</label>
+    <distanceAu>30</distanceAu>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_RockyBase">
+    <defName>Cosmere_Roshar_Body_Salas</defName>
+    <parent>Cosmere_Roshar_Planet</parent>
+    <band>Habitable</band>
+    <order>1</order>
+    <label>Salas</label>
+    <description>One of the three moons of Roshar.</description>
+    <distanceAu>0.0018</distanceAu>
+    <config>
+      <radius>0.27</radius>
+      <composition>ISF_Rocky</composition>
+      <atmosphere>0.2</atmosphere>
+    </config>
+    <bandColors>
+      <li>(0.62, 0.60, 0.58)</li>
+    </bandColors>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_RockyBase">
+    <defName>Cosmere_Roshar_Body_Nomon</defName>
+    <parent>Cosmere_Roshar_Planet</parent>
+    <band>Habitable</band>
+    <order>2</order>
+    <label>Nomon</label>
+    <description>The pale blue moon of Roshar.</description>
+    <distanceAu>0.0026</distanceAu>
+    <config>
+      <radius>0.25</radius>
+      <composition>ISF_Rocky</composition>
+      <atmosphere>0.2</atmosphere>
+    </config>
+    <bandColors>
+      <li>(0.70, 0.80, 0.92)</li>
+    </bandColors>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Roshar_RockyBase">
+    <defName>Cosmere_Roshar_Body_Mishim</defName>
+    <parent>Cosmere_Roshar_Planet</parent>
+    <band>Habitable</band>
+    <order>3</order>
+    <label>Mishim</label>
+    <description>A small green moon of Roshar.</description>
+    <distanceAu>0.0034</distanceAu>
+    <config>
+      <radius>0.1</radius>
+      <composition>ISF_Rocky</composition>
+      <atmosphere>0.2</atmosphere>
+    </config>
+    <bandColors>
+      <li>(0.42, 0.64, 0.38)</li>
+    </bandColors>
+  </InterstellarFramework.Planets.PlanetDef>
+
+</Defs>

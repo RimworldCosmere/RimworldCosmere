@@ -158,6 +158,8 @@ jobs:
           backend: concord
           game-version: '1.7'
           staged-mods: RimWorks/Rimworld-Quickstarts:Quickstarts:rimworks.quickstarts
+          workshop-mods: |
+            CryptikLemur.InterstellarFramework:3807072789
           run-timeout: 15
           retries: 1
           timeout-minutes: 50

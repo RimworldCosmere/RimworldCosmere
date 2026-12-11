@@ -5,3 +5,7 @@ Feature: cosmere pickle smoke
     Given mod "Cosmere.Core" is loaded
     Then def "Atium" of type "MetalDef" exists
     And the Cosmere metal "Atium" is loaded
+
+  Scenario: the Interstellar Framework loads with Cosmere Core
+    Given mod "CryptikLemur.InterstellarFramework" is loaded
+    Then no errors were logged

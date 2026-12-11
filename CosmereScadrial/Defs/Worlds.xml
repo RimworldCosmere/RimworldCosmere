@@ -7,6 +7,7 @@
     <description>A world of ash and mist, made and remade twice over. Rashek moved it too close to the sun and raised the Ashmounts to cool what he had broken; Harmony set it down again afterwards and let things grow.</description>
     <skinId>Allomancy</skinId>
     <listOrder>10</listOrder>
+    <planet>Cosmere_Scadrial_Planet</planet>
     <nativeShards>
       <li>Ruin</li>
       <li>Preservation</li>

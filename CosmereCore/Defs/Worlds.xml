@@ -10,6 +10,7 @@
     <description>Somewhere nobody has named yet. Worldhoppers, crashed vessels and people who arrived by a route that has not been written down, on ground that belongs to none of them.</description>
     <listOrder>99</listOrder>
     <crossWorld>true</crossWorld>
+    <planet>Cosmere_UnnamedPlanet_Planet</planet>
   </Cosmere.Core.Def.CosmereWorldDef>
 
 </Defs>

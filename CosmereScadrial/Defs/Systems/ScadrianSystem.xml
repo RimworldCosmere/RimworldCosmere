@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <InterstellarFramework.SystemView.SystemDef>
+    <defName>Cosmere_Scadrial_System</defName>
+    <label>Scadrian system</label>
+    <description>One sun. Around it turn Scadrial, the gas giants Aagal Nod and Aagal Uch, a belt of comets, and two dwarf planets beyond the belt.</description>
+    <targetIsfVersion>1</targetIsfVersion>
+    <defaultName>Scadrian system</defaultName>
+    <seedSalt>scadrial</seedSalt>
+    <rootMass>1</rootMass>
+    <startsOn>Cosmere_Scadrial_Planet</startsOn>
+  </InterstellarFramework.SystemView.SystemDef>
+
+  <InterstellarFramework.SystemView.StarDef>
+    <defName>Cosmere_Scadrial_Star</defName>
+    <label>Scadrial's sun</label>
+    <description>The sun Scadrial circles.</description>
+    <system>Cosmere_Scadrial_System</system>
+    <fixedAt>(0, 0)</fixedAt>
+    <spectralType>G</spectralType>
+    <temperatureK>5772</temperatureK>
+    <solarRadii>1</solarRadii>
+    <luminosity>1</luminosity>
+    <mass>1</mass>
+    <color>(1, 0.96, 0.89)</color>
+  </InterstellarFramework.SystemView.StarDef>
+
+  <InterstellarFramework.Planets.PlanetDef Name="Cosmere_Scadrial_BodyBase" Abstract="True">
+    <system>Cosmere_Scadrial_System</system>
+    <parent>Cosmere_Scadrial_Star</parent>
+    <targetIsfVersion>1</targetIsfVersion>
+    <band>Outer</band>
+    <layers>
+      <li>
+        <layerDef>ISF_PlanetSurface</layerDef>
+        <subdivisions>10</subdivisions>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>ISF_PlanetOrbit</layerDef>
+      </li>
+    </layers>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_BodyBase">
+    <defName>Cosmere_Scadrial_Planet</defName>
+    <label>Scadrial</label>
+    <description>The world of ash and mist. No moon circles it.</description>
+    <band>Habitable</band>
+    <order>1</order>
+    <distanceAu>1</distanceAu>
+    <eccentricity>0.0167</eccentricity>
+    <periodDays>60</periodDays>
+    <layers Inherit="False">
+      <li>
+        <layerDef>ISF_PlanetSurface</layerDef>
+        <subdivisions>10</subdivisions>
+      </li>
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>Orbit</layerDef>
+      </li>
+    </layers>
+    <config>
+      <radius>1.0</radius>
+      <atmosphere>1.0</atmosphere>
+      <dayLengthHours>24</dayLengthHours>
+      <seasonOffsetDays>0</seasonOffsetDays>
+      <axialTiltDegrees>23</axialTiltDegrees>
+      <tidallyLocked>false</tidallyLocked>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_BodyBase">
+    <defName>Cosmere_Scadrial_Body_AagalNod</defName>
+    <label>Aagal Nod</label>
+    <description>A blue gas giant, the largest planet in the system. Six moons circle it.</description>
+    <order>2</order>
+    <distanceAu>4.8</distanceAu>
+    <eccentricity>0.045</eccentricity>
+    <layers Inherit="False">
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>ISF_PlanetOrbit</layerDef>
+      </li>
+    </layers>
+    <config>
+      <radius>11.6</radius>
+      <composition>ISF_GasGiant</composition>
+      <density>0.24</density>
+      <axialTiltDegrees>4</axialTiltDegrees>
+      <dayLengthHours>10.2</dayLengthHours>
+    </config>
+    <bandColors>
+      <li>(0.24, 0.42, 0.72)</li>
+      <li>(0.38, 0.58, 0.84)</li>
+      <li>(0.20, 0.36, 0.64)</li>
+      <li>(0.46, 0.66, 0.88)</li>
+    </bandColors>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_BodyBase">
+    <defName>Cosmere_Scadrial_Body_AagalUch</defName>
+    <label>Aagal Uch</label>
+    <description>A red gas giant, girdled by rings. Five moons circle it.</description>
+    <order>3</order>
+    <distanceAu>9.2</distanceAu>
+    <eccentricity>0.055</eccentricity>
+    <layers Inherit="False">
+      <li MayRequire="Ludeon.RimWorld.Odyssey">
+        <layerDef>ISF_PlanetOrbit</layerDef>
+      </li>
+    </layers>
+    <config>
+      <radius>9.1</radius>
+      <composition>ISF_GasGiant</composition>
+      <density>0.125</density>
+      <axialTiltDegrees>21</axialTiltDegrees>
+      <dayLengthHours>11.4</dayLengthHours>
+    </config>
+    <bandColors>
+      <li>(0.66, 0.26, 0.18)</li>
+      <li>(0.78, 0.38, 0.26)</li>
+      <li>(0.58, 0.20, 0.15)</li>
+      <li>(0.82, 0.46, 0.32)</li>
+    </bandColors>
+    <ringDetail>0.5</ringDetail>
+    <rings>
+      <li><inner>1.30</inner><outer>1.55</outer><color>(0.56, 0.40, 0.34)</color><strength>0.25</strength></li>
+      <li><inner>1.58</inner><outer>1.95</outer><color>(0.78, 0.58, 0.46)</color><strength>0.75</strength></li>
+      <li><inner>2.02</inner><outer>2.20</outer><color>(0.72, 0.54, 0.44)</color><strength>0.50</strength></li>
+    </rings>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.SystemView.AsteroidFieldDef>
+    <defName>Cosmere_Scadrial_Body_CometBelt</defName>
+    <label>comet belt</label>
+    <description>A belt of comets in the dark past the gas giants.</description>
+    <system>Cosmere_Scadrial_System</system>
+    <parent>Cosmere_Scadrial_Star</parent>
+    <band>Outer</band>
+    <order>4</order>
+    <distanceAu>22</distanceAu>
+    <drawRing>false</drawRing>
+    <startsAt>Surveyed</startsAt>
+    <innerAu>18</innerAu>
+    <outerAu>26</outerAu>
+    <density>120000</density>
+  </InterstellarFramework.SystemView.AsteroidFieldDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_BodyBase">
+    <defName>Cosmere_Scadrial_Body_Dwarf1</defName>
+    <label>dwarf planet 1</label>
+    <description>An unnamed dwarf planet beyond the comet belt.</description>
+    <order>5</order>
+    <distanceAu>31</distanceAu>
+    <eccentricity>0.12</eccentricity>
+    <config>
+      <radius>0.18</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.34</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>17</axialTiltDegrees>
+      <dayLengthHours>9.4</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_BodyBase">
+    <defName>Cosmere_Scadrial_Body_Dwarf2</defName>
+    <label>dwarf planet 2</label>
+    <description>An unnamed dwarf planet beyond the comet belt.</description>
+    <order>6</order>
+    <distanceAu>39</distanceAu>
+    <eccentricity>0.19</eccentricity>
+    <config>
+      <radius>0.15</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.31</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>29</axialTiltDegrees>
+      <dayLengthHours>15.2</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef Name="Cosmere_Scadrial_AagalNodMoonBase" ParentName="Cosmere_Scadrial_BodyBase" Abstract="True">
+    <parent>Cosmere_Scadrial_Body_AagalNod</parent>
+    <description>An unnamed moon of Aagal Nod.</description>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalNodMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalNodMoon1</defName>
+    <label>Aagal Nod moon 1</label>
+    <order>1</order>
+    <distanceAu>0.0028</distanceAu>
+    <eccentricity>0.004</eccentricity>
+    <periodDays>1.8</periodDays>
+    <config>
+      <radius>0.29</radius>
+      <composition>ISF_Rocky</composition>
+      <density>0.62</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>43.2</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalNodMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalNodMoon2</defName>
+    <label>Aagal Nod moon 2</label>
+    <order>2</order>
+    <distanceAu>0.0045</distanceAu>
+    <eccentricity>0.009</eccentricity>
+    <periodDays>3.6</periodDays>
+    <config>
+      <radius>0.25</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.54</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>86.4</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalNodMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalNodMoon3</defName>
+    <label>Aagal Nod moon 3</label>
+    <order>3</order>
+    <distanceAu>0.0072</distanceAu>
+    <eccentricity>0.002</eccentricity>
+    <periodDays>7.2</periodDays>
+    <config>
+      <radius>0.41</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.35</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>172.8</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalNodMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalNodMoon4</defName>
+    <label>Aagal Nod moon 4</label>
+    <order>4</order>
+    <distanceAu>0.0126</distanceAu>
+    <eccentricity>0.007</eccentricity>
+    <periodDays>16.7</periodDays>
+    <config>
+      <radius>0.37</radius>
+      <composition>ISF_Rocky</composition>
+      <density>0.40</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>400.8</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalNodMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalNodMoon5</defName>
+    <label>Aagal Nod moon 5</label>
+    <order>5</order>
+    <distanceAu>0.018</distanceAu>
+    <eccentricity>0.02</eccentricity>
+    <periodDays>28</periodDays>
+    <config>
+      <radius>0.12</radius>
+      <composition>ISF_Rocky</composition>
+      <density>0.45</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>672</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalNodMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalNodMoon6</defName>
+    <label>Aagal Nod moon 6</label>
+    <order>6</order>
+    <distanceAu>0.025</distanceAu>
+    <eccentricity>0.03</eccentricity>
+    <periodDays>46</periodDays>
+    <config>
+      <radius>0.08</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.30</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>1104</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef Name="Cosmere_Scadrial_AagalUchMoonBase" ParentName="Cosmere_Scadrial_BodyBase" Abstract="True">
+    <parent>Cosmere_Scadrial_Body_AagalUch</parent>
+    <description>An unnamed moon of Aagal Uch.</description>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalUchMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalUchMoon1</defName>
+    <label>Aagal Uch moon 1</label>
+    <order>1</order>
+    <distanceAu>0.0012</distanceAu>
+    <eccentricity>0.02</eccentricity>
+    <periodDays>0.9</periodDays>
+    <config>
+      <radius>0.04</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.22</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>21.6</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalUchMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalUchMoon2</defName>
+    <label>Aagal Uch moon 2</label>
+    <order>2</order>
+    <distanceAu>0.0018</distanceAu>
+    <eccentricity>0.005</eccentricity>
+    <periodDays>1.6</periodDays>
+    <config>
+      <radius>0.08</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.19</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>38.4</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalUchMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalUchMoon3</defName>
+    <label>Aagal Uch moon 3</label>
+    <order>3</order>
+    <distanceAu>0.0026</distanceAu>
+    <eccentricity>0.002</eccentricity>
+    <periodDays>2.7</periodDays>
+    <config>
+      <radius>0.09</radius>
+      <composition>ISF_Rocky</composition>
+      <density>0.27</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>64.8</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalUchMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalUchMoon4</defName>
+    <label>Aagal Uch moon 4</label>
+    <order>4</order>
+    <distanceAu>0.0036</distanceAu>
+    <eccentricity>0.001</eccentricity>
+    <periodDays>4.5</periodDays>
+    <config>
+      <radius>0.12</radius>
+      <composition>ISF_Icy</composition>
+      <density>0.23</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>108</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+  <InterstellarFramework.Planets.PlanetDef ParentName="Cosmere_Scadrial_AagalUchMoonBase">
+    <defName>Cosmere_Scadrial_Body_AagalUchMoon5</defName>
+    <label>Aagal Uch moon 5</label>
+    <order>5</order>
+    <distanceAu>0.0058</distanceAu>
+    <eccentricity>0.03</eccentricity>
+    <periodDays>9.4</periodDays>
+    <config>
+      <radius>0.30</radius>
+      <composition>ISF_Rocky</composition>
+      <density>0.34</density>
+      <atmosphere>0.05</atmosphere>
+      <axialTiltDegrees>0</axialTiltDegrees>
+      <tidallyLocked>true</tidallyLocked>
+      <dayLengthHours>225.6</dayLengthHours>
+    </config>
+  </InterstellarFramework.Planets.PlanetDef>
+
+</Defs>

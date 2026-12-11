@@ -72,6 +72,7 @@
 
     <ItemGroup>
         <PackageReference Include="Concord.Ref" Version="0.22.*"/>
+        <PackageReference Include="CryptikLemur.InterstellarFramework.Ref" Version="1.*"/>
         <PackageReference Include="RimWorks.RimLogging" Version="2.*"/>
         <PackageReference Include="RimWorks.Pickle.Ref" Version="6.*"/>
         <PackageReference Include="Concord.Analyzers" Version="0.22.*" PrivateAssets="all"/>

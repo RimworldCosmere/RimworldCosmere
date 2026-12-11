@@ -7,6 +7,7 @@
     <description>Stone and stormlight. The highstorms come from the east and everything that lives here has arranged itself around that fact, from the shape of a rockbud to the placement of a city.</description>
     <skinId>Surgebinding</skinId>
     <listOrder>20</listOrder>
+    <planet>Cosmere_Roshar_Planet</planet>
     <nativeShards>
       <li>Honor</li>
       <li>Cultivation</li>

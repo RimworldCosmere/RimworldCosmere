@@ -1,3 +1,4 @@
+using Cosmere.Core.Def;
 using Cosmere.Core.Util;
 using Cosmere.System.Scadrial.Def;
 using RimWorld;
@@ -21,7 +22,13 @@ public static class GeneUtility {
         return pawn.Name?.ToStringShort ?? pawn.kindDef?.defName ?? "unnamed";
     }
 
-    public static void AssignScadrialGenes(Pawn pawn) {
+    /// <summary>Whether a pawn born to the world may roll for Allomancy and Feruchemy. The enabled Shards decide the roll itself.</summary>
+    public static bool BirthRollOn(CosmereWorldDef? world) {
+        return WorldUtility.IsActiveOn(WorldDefOf.Scadrial, world);
+    }
+
+    /// <summary>Gives a humanlike its Scadrian heritage, then the birth roll when <see cref="BirthRollOn" /> allows it.</summary>
+    public static void AssignScadrialGenes(Pawn pawn, CosmereWorldDef? world) {
         if (pawn.genes == null || !pawn.RaceProps.Humanlike) {
             return;
         }
@@ -35,6 +42,8 @@ public static class GeneUtility {
         if (genes.Xenotype?.Equals(XenotypeDefOf.Cosmere_Scadrial_Xenotype_Noble) ?? false) {
             AddHeritageGene(genes, GeneDefOf.Cosmere_Scadrial_Gene_TerrisHeritage, 0.10f);
         }
+
+        if (!BirthRollOn(world)) return;
 
         bool isTerris = IsTerris(pawn);
         bool isNoble = IsNoble(pawn);

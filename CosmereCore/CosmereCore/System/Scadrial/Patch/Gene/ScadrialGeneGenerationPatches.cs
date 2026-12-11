@@ -1,4 +1,5 @@
 using Concord;
+using Cosmere.Core.Util;
 using Verse;
 using GeneUtility = Cosmere.System.Scadrial.Util.GeneUtility;
 
@@ -12,6 +13,6 @@ public static class ScadrialGeneGenerationPatch {
             return;
         }
 
-        GeneUtility.AssignScadrialGenes(pawn);
+        GeneUtility.AssignScadrialGenes(pawn, WorldUtility.ForGeneratedPawn(request.Tile));
     }
 }

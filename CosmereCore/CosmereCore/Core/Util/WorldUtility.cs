@@ -68,6 +68,15 @@ public static class WorldUtility {
         return ForPlanetDef(SystemBodyDef.Named<PlanetDef>(draft.Entries[draft.StartIndex].defName));
     }
 
+    /// <summary>The world of a pawn generated on the tile. Without a valid tile, the installed planet's world, else the start planet's.</summary>
+    /// <returns>The world of that place, or null when it belongs to no world.</returns>
+    public static CosmereWorldDef? ForGeneratedPawn(PlanetTile? tile) {
+        if (tile is { Valid: true }) return For(tile.Value);
+        if (PlanetContext.Installed != null) return For(PlanetContext.Installed);
+
+        return For(PlanetTile.Invalid);
+    }
+
     private static CosmereWorldDef? ForPlanetDef(PlanetDef? def) {
         if (def == null) return null;
 
@@ -110,7 +119,9 @@ public static class WorldUtility {
         return IsActiveOn(world, For(tile));
     }
 
-    private static bool IsActiveOn(CosmereWorldDef? world, CosmereWorldDef? here) {
+    /// <summary>Whether content of <paramref name="world" /> runs on the world <paramref name="here" />.</summary>
+    /// <returns>True when <paramref name="here" /> is that world or the cross-world planet. False when either world is null.</returns>
+    public static bool IsActiveOn(CosmereWorldDef? world, CosmereWorldDef? here) {
         return world != null && here != null && (here == world || here.crossWorld);
     }
 

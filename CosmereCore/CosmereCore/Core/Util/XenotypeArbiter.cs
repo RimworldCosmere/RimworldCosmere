@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using Cosmere.Core.Def;
-using InterstellarFramework.Planets;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -29,15 +28,10 @@ public static class XenotypeArbiter {
     [global::System.ThreadStatic]
     private static CosmereWorldDef? here;
 
-    /// <summary>
-    ///     Takes the draw for one pawn on the request's tile. Without a tile it reads the installed
-    ///     planet, or the start planet of the draft while the home planet generates.
-    /// </summary>
+    /// <summary>Takes the draw for one pawn generated on the tile.</summary>
     public static void Draw(PlanetTile? tile = null) {
         chosen = null;
-        if (tile is { Valid: true }) here = WorldUtility.For(tile.Value);
-        else if (PlanetContext.Installed != null) here = WorldUtility.For(PlanetContext.Installed);
-        else here = WorldUtility.For(PlanetTile.Invalid);
+        here = WorldUtility.ForGeneratedPawn(tile);
 
         if (here?.crossWorld != true) return;
 

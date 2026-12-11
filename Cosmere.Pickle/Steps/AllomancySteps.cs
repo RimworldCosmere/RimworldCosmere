@@ -234,6 +234,60 @@ public static class AllomancySteps {
             () => DescribeSurge(pawn));
     }
 
+    [When("{string} casts {string} on {string}")]
+    public static void CastOnPawn(
+        PickleContext ctx,
+        string nickname,
+        string abilityDefName,
+        string targetNickname) {
+        AllomancyAbility ability = RequireAbility(ctx, nickname, abilityDefName);
+        Pawn caster = ability.pawn;
+        Pawn target = CosmereLookup.RequirePawn(ctx, targetNickname);
+
+        if (caster.MapHeld != null && !ability.verb.CanHitTarget(target) &&
+            CellFinder.TryFindRandomCellNear(
+                target.Position,
+                caster.MapHeld,
+                3,
+                c => c.Standable(caster.MapHeld) && GenSight.LineOfSight(c, target.Position, caster.MapHeld),
+                out IntVec3 near)) {
+            caster.Position = near;
+            caster.Notify_Teleported(endCurrentJob: true, resetTweenedPos: true);
+        }
+
+        ability.QueueCastingJob(new LocalTargetInfo(target), LocalTargetInfo.Invalid);
+
+        JobDef expectedJob = ability.Def.jobDef ?? RimWorld.JobDefOf.CastAbilityOnThing;
+        CosmereLookup.AssertThat(
+            ctx,
+            caster.CurJobDef == expectedJob,
+            $"'{nickname}' should have queued '{abilityDefName}' on '{targetNickname}'",
+            () => $"{DescribeBurn(ability)}; canApplyOn={ability.CanApplyOn(new LocalTargetInfo(target))}, " +
+                $"curJob={caster.CurJobDef?.defName ?? "none"}");
+    }
+
+    [Then("{string} is in mental state {string}")]
+    public static void AssertInMentalState(PickleContext ctx, string nickname, string stateDefName) {
+        Pawn pawn = CosmereLookup.RequirePawn(ctx, nickname);
+
+        CosmereLookup.AssertThat(
+            ctx,
+            pawn.MentalStateDef?.defName == stateDefName,
+            $"'{nickname}' should be in mental state '{stateDefName}'",
+            () => $"mentalState={pawn.MentalStateDef?.defName ?? "none"}");
+    }
+
+    [Then("{string} is not in a mental state")]
+    public static void AssertNotInMentalState(PickleContext ctx, string nickname) {
+        Pawn pawn = CosmereLookup.RequirePawn(ctx, nickname);
+
+        CosmereLookup.AssertThat(
+            ctx,
+            !pawn.InMentalState,
+            $"'{nickname}' should not be in a mental state",
+            () => $"mentalState={pawn.MentalStateDef?.defName ?? "none"}");
+    }
+
     /// <summary>Asserts a steelpush or ironpull has something to grasp, which is the check
     /// <c>ExternalPhysicalTargetAbility</c> makes before it spends any metal.</summary>
     /// <param name="ctx">The scenario's context.</param>

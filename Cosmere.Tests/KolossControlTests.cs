@@ -391,6 +391,32 @@ public partial class KolossControlTests {
         );
     }
 
+    /// <summary>
+    ///     RimWorld.Ability.CanApplyOn requires every effect comp to accept the target, so
+    ///     SeizeKoloss must filter inside Apply instead of rejecting ordinary humans in CanApplyOn.
+    /// </summary>
+    [TestMethod]
+    public void SeizeKolossDoesNotBlockOrdinaryHumanTargets() {
+        string seize = CodeOnly("System", "Scadrial", "Allomancy", "Comp", "Ability", "SeizeKoloss.cs");
+        string push = CodeOnly("System", "Scadrial", "Allomancy", "Comp", "Ability", "EmotionalPush.cs");
+
+        Assert.DoesNotContain(
+            "CanApplyOn",
+            seize,
+            "Overriding CanApplyOn in SeizeKoloss rejects every non-koloss target for the whole ability."
+        );
+        Assert.Contains(
+            "EmotionalResistance.Of(koloss) <= 0f",
+            seize,
+            "SeizeKoloss.Apply must return early for non-bindable targets instead of rejecting them."
+        );
+        Assert.Contains(
+            "EmotionalResistance.Of(victim) > 0f",
+            push,
+            "InciteBreak.Apply must skip bindable targets handled by SeizeKoloss."
+        );
+    }
+
     [GeneratedRegex(@"GetStrength\(\)")]
     private static partial Regex BareGetStrength { get; }
 

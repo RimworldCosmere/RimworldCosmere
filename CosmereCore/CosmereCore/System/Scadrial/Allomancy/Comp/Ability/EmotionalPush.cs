@@ -75,6 +75,7 @@ public class InciteBreak : EmotionalPush {
         base.Apply(target, dest);
 
         if (target.Pawn is not { } victim) return;
+        if (EmotionalResistance.Of(victim) > 0f) return;
         if (Blocked(victim)) return;
         if (victim.InMentalState) return;
 

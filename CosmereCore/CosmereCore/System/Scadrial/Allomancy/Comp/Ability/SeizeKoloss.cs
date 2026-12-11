@@ -31,6 +31,7 @@ public class SeizeKoloss : EmotionalPush {
         base.Apply(target, dest);
 
         if (target.Pawn is not { } koloss) return;
+        if (EmotionalResistance.Of(koloss) <= 0f) return;
         if (Blocked(koloss)) return;
 
         AcceptanceReport report = KolossControl.TryBind(Parent.pawn, koloss, Reach, Parent.Def.metal, Parent.Def);
@@ -48,15 +49,6 @@ public class SeizeKoloss : EmotionalPush {
         }
 
         Messages.Message(report.Reason, koloss, MessageTypeDefOf.RejectInput, false);
-    }
-
-    /// <summary>
-    ///     Only things that can be bound at all. Resistance is zero for everything else, which is
-    ///     also what keeps this off ordinary colonists.
-    /// </summary>
-    /// <returns>True when the target is a pawn that can be bound at all.</returns>
-    public override bool CanApplyOn(LocalTargetInfo target, LocalTargetInfo dest) {
-        return target.Pawn != null && EmotionalResistance.Of(target.Pawn) > 0f;
     }
 
     public override bool AICanTargetNow(LocalTargetInfo target) {

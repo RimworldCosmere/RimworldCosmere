@@ -16,23 +16,6 @@ namespace Cosmere.Core.Util;
 ///     and only the Shard requirement remains.
 /// </remarks>
 public static class FeatureUtility {
-    public static bool IsActive(CosmereFeatureDef? feature) {
-        if (feature == null) return false;
-
-        if (feature.anyOfShards.Count > 0 && !ShardUtility.AreAnyEnabled(feature.anyOfShards.ToArray())) {
-            return false;
-        }
-
-        CosmereWorldDef? current = WorldUtility.Primary;
-
-        // no world chosen yet (early load, or a save predating world selection): fall back to Shard.
-        if (current == null) return true;
-
-        if (current.crossWorld) return IsChosen(feature);
-
-        return feature.world == null || feature.world == current;
-    }
-
     /// <summary>Whether the feature runs on this map. A map on no world runs only features bound to no world.</summary>
     /// <returns>True when the feature's Shards are enabled and the map's world allows it.</returns>
     public static bool IsActive(CosmereFeatureDef? feature, Map? map) {

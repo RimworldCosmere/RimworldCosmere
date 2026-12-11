@@ -398,9 +398,8 @@ public class CosmereQuestEligibilityTests {
     }
 
     /// <summary>
-    ///     Three unknowns all mean "do not narrow": a quest naming no world belongs to every
-    ///     world, the cross-world sentinel reaches every shardworld, and a save that has not
-    ///     chosen a world yet would otherwise get an empty pool.
+    ///     A quest naming no world and the cross-world planet both mean "do not narrow". A
+    ///     colony on no world gets no quest that names one.
     /// </summary>
     [TestMethod]
     public void TheWorldGateOnlyTurnsAwayAGenuineMismatch() {
@@ -427,9 +426,9 @@ public class CosmereQuestEligibilityTests {
 
         QuestWorldState unchosen = BaseState();
         unchosen.world = null;
-        Assert.IsTrue(
+        Assert.IsFalse(
             CosmereQuestEligibility.IsEligible(scadrialQuest, unchosen),
-            "Before a world is chosen, narrowing would silently empty the pool."
+            "A colony on no world gets no quest bound to a world."
         );
     }
 

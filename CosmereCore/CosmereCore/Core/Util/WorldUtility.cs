@@ -11,21 +11,8 @@ using SystemBodyDef = InterstellarFramework.SystemView.BodyDef;
 
 namespace Cosmere.Core.Util;
 
-/// <summary>
-///     Reading and setting the world a save is on.
-/// </summary>
-/// <remarks>
-///     Deliberately has no cached variant. The shard equivalent used to cache and never
-///     invalidate, so three MapComponents latched a stale answer and one of them disagreed with
-///     itself. Reading the component is cheap; do not add a cache back.
-/// </remarks>
 public static class WorldUtility {
     public static CosmereWorld? Component => Verse.Current.Game?.GetComponent<CosmereWorld>();
-
-    /// <summary>Gets the save's world, or null before one has been chosen.</summary>
-    public static CosmereWorldDef? Primary => Component?.primary;
-
-    private static readonly HashSet<int> MapsReportedWithoutPlanetDef = [];
 
     /// <summary>The world a map is on. Null when its planet belongs to no world.</summary>
     /// <returns>The world whose planet holds the map, or null for a null map or a planet no world points at.</returns>
@@ -33,8 +20,8 @@ public static class WorldUtility {
         if (map == null) return null;
 
         Planet? planet = PlanetContext.For(map);
-        if (planet != null && planet.def == null && map.IsPlayerHome && MapsReportedWithoutPlanetDef.Add(map.uniqueID)) {
-            Log.Error($"WorldUtility: the colony map {map} is on a planet with no def. The start was never seeded with a star system.");
+        if (planet != null && IsUnseeded(planet) && map.IsPlayerHome && Component?.mapsReportedUnseeded.Add(map.uniqueID) == true) {
+            Log.Error($"The colony map {map} is on {planet.def?.defName ?? "a planet with no def"}. The start was never seeded with a star system.");
         }
 
         return planet != null ? For(planet) : For(map.Tile);
@@ -63,16 +50,22 @@ public static class WorldUtility {
         if (planet != null) return For(planet);
         if (PlanetContext.Home != null) return null;
 
-        SystemDraft? draft = SystemDraftComponent.Active;
-        if (draft == null || draft.StartIndex < 0 || draft.StartIndex >= draft.Entries.Count) return null;
-
-        return ForPlanetDef(SystemBodyDef.Named<PlanetDef>(draft.Entries[draft.StartIndex].defName));
+        return ForStartPlanet();
     }
 
     /// <summary>The world a planet is. Null for a planet with no def, or one no world points at.</summary>
     /// <returns>The world whose <see cref="CosmereWorldDef.planet" /> is the planet's def, or null.</returns>
     public static CosmereWorldDef? For(Planet? planet) {
         return ForPlanetDef(planet?.def);
+    }
+
+    /// <summary>The world of the start planet on the Create System draft, which is what generates first.</summary>
+    /// <returns>The world whose planet the draft starts on, or null when there is no draft or its start planet belongs to no world.</returns>
+    public static CosmereWorldDef? ForStartPlanet() {
+        SystemDraft? draft = SystemDraftComponent.Active;
+        if (draft == null || draft.StartIndex < 0 || draft.StartIndex >= draft.Entries.Count) return null;
+
+        return ForPlanetDef(SystemBodyDef.Named<PlanetDef>(draft.Entries[draft.StartIndex].defName));
     }
 
     private static CosmereWorldDef? ForPlanetDef(PlanetDef? def) {
@@ -86,6 +79,10 @@ public static class WorldUtility {
         return null;
     }
 
+    private static bool IsUnseeded(Planet planet) {
+        return planet.def == null || planet.def.defName == SystemTemplatePlan.HomeworldDefName;
+    }
+
     /// <summary>Gets every world whose mod is loaded, in author-declared order.</summary>
     public static List<CosmereWorldDef> All {
         get {
@@ -93,41 +90,6 @@ public static class WorldUtility {
             worlds.SortBy(w => w.listOrder, w => w.defName);
             return worlds;
         }
-    }
-
-    public static void Set(CosmereWorldDef? world) {
-        CosmereWorld? comp = Component;
-        if (comp == null) {
-            Log.Warn("WorldUtility: no CosmereWorld component, cannot set the world.");
-            return;
-        }
-
-        comp.primary = world;
-        Log.Info(
-            $"World set to {world?.defName ?? "none"} " +
-            $"(scenario '{Verse.Current.Game?.Scenario?.name ?? "none"}')."
-        );
-    }
-
-    /// <summary>Whether <paramref name="world" /> is the one this save runs on.</summary>
-    /// <returns>True when that world is the save's primary world. False when it is null.</returns>
-    public static bool IsPrimary(CosmereWorldDef? world) {
-        return world != null && Primary == world;
-    }
-
-    /// <summary>
-    ///     Whether content belonging to <paramref name="world" /> should be running. True on a
-    ///     cross-world save for every loaded world, which is what lets those scenarios reach
-    ///     every system.
-    /// </summary>
-    /// <returns>True when that world's content should run: no world has been chosen yet, it is the chosen one, or the save is cross-world. False when the world is null.</returns>
-    public static bool IsActive(CosmereWorldDef? world) {
-        if (world == null) return false;
-
-        CosmereWorldDef? current = Primary;
-        if (current == null) return true;
-
-        return current == world || current.crossWorld;
     }
 
     /// <summary>Whether content of <paramref name="world" /> runs on this map.</summary>
@@ -146,21 +108,6 @@ public static class WorldUtility {
     /// <returns>True when the tile is on that world or on the cross-world planet. False when either world is null.</returns>
     public static bool IsActive(CosmereWorldDef? world, PlanetTile tile) {
         return IsActiveOn(world, For(tile));
-    }
-
-    /// <summary>
-    ///     Whether a phenomenon should occur: you must be on its world, and at least one Shard
-    ///     it belongs to must exist.
-    /// </summary>
-    /// <remarks>
-    ///     Both halves matter and they answer different questions. Highstorms do not happen on
-    ///     Scadrial because they are Roshar's; they do not happen at all without Honor, because
-    ///     they are Honor's. Mists are Preservation's, on Scadrial. Gating on only one of the two
-    ///     gets a save where Honor is switched off but the storms still roll in.
-    /// </remarks>
-    /// <returns>True when the world's content should run and at least one of those Shards exists in the save.</returns>
-    public static bool IsActive(CosmereWorldDef? world, params ShardDef[] anyOf) {
-        return IsActive(world) && ShardUtility.AreAnyEnabled(anyOf);
     }
 
     private static bool IsActiveOn(CosmereWorldDef? world, CosmereWorldDef? here) {
@@ -259,75 +206,5 @@ public static class WorldUtility {
         }
 
         return all;
-    }
-
-    /// <summary>
-    ///     Works out which world the running scenario is set on and commits it. Must be called
-    ///     before WorldGenerator.GenerateWorld - a WorldGenStep that reads the world during
-    ///     generation, such as Scadrial's Ashmounts, sees null otherwise.
-    /// </summary>
-    /// <remarks>
-    ///     The page path commits when the player picks. The two page-less paths - a quickstart
-    ///     and the dev quicktest - both set their Shards *after* generating the world, so they
-    ///     have to call this themselves at the right point.
-    /// </remarks>
-    /// <returns>The world it committed to: the one the scenario implies, else the cross-world sentinel, else the first world in list order. Null when no worlds are loaded.</returns>
-    public static CosmereWorldDef? SeedFromScenario() {
-        List<CosmereWorldDef> worlds = All;
-        if (worlds.Count == 0) return null;
-
-        // worlds[0] used to be the fallback; a shard-less scenario silently became scadrial.
-        CosmereWorldDef? inferred = InferFromScenario(worlds) ?? Sentinel(worlds) ?? worlds[0];
-        Set(inferred);
-        return inferred;
-    }
-
-    private static CosmereWorldDef? Sentinel(List<CosmereWorldDef> worlds) {
-        for (int i = 0; i < worlds.Count; i++) {
-            if (worlds[i].crossWorld) return worlds[i];
-        }
-
-        return null;
-    }
-
-    /// <summary>
-    ///     The world that permits every Shard the scenario declares. A set spanning two worlds
-    ///     matches only the cross-world sentinel, which is what those scenarios want.
-    /// </summary>
-    /// <returns>The world that permits every Shard the scenario declares, the cross-world sentinel when no single world does, or null when the scenario declares no Shards.</returns>
-    public static CosmereWorldDef? InferFromScenario(List<CosmereWorldDef>? worlds = null) {
-        worlds ??= All;
-
-        List<string>? declared = ScenarioDefUtility.CurrentShards?.shards;
-        if (declared is not { Count: > 0 }) return null;
-
-        CosmereWorldDef? sentinel = null;
-
-        for (int i = 0; i < worlds.Count; i++) {
-            if (worlds[i].crossWorld) {
-                sentinel = worlds[i];
-                continue;
-            }
-
-            bool all = true;
-            for (int j = 0; j < declared.Count; j++) {
-                if (!Permits(worlds[i], declared[j])) {
-                    all = false;
-                    break;
-                }
-            }
-
-            if (all) return worlds[i];
-        }
-
-        return sentinel;
-    }
-
-    private static bool Permits(CosmereWorldDef world, string shardName) {
-        for (int i = 0; i < world.nativeShards.Count; i++) {
-            if (world.nativeShards[i].defName == shardName) return true;
-        }
-
-        return false;
     }
 }

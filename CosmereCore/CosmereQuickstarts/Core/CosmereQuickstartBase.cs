@@ -1,5 +1,4 @@
 using System.Text;
-using Cosmere.Core.Util;
 using InterstellarFramework.SystemView;
 using RimWorld;
 using Verse;
@@ -31,13 +30,9 @@ public abstract class CosmereQuickstartBase : AbstractQuickstart {
     public virtual ScenarioDef SystemScenario =>
         ScenarioSystemExtension.SystemOf(scenario) != null ? scenario : CosmereQuicktest.CrashlandedScenario;
 
-    /// <summary>
-    ///     A WorldGenStep that reads the world - Scadrial's Ashmounts, for one - runs inside
-    ///     GenerateWorld, so the world has to be committed before that call.
-    /// </summary>
+    /// <summary>Seeds the Create System draft from <see cref="SystemScenario" />, so the colony starts on that system's planet.</summary>
     public override void PreGenerateWorld() {
         SystemDraftComponent.SeedFrom(SystemScenario);
-        WorldUtility.SeedFromScenario();
     }
 
     /// <summary>

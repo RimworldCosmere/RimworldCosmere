@@ -156,21 +156,15 @@ public class ConnectionSuiteSteps {
             () => DescribeMetal(pawn, metal));
     }
 
-    /// <summary>Says which world this save is on, which decides who can naturalise into it.</summary>
+    /// <summary>Moves the colony onto a world's planet, which decides who can naturalise into it.</summary>
     /// <param name="ctx">The scenario's context.</param>
-    /// <param name="worldName">The CosmereWorldDef to make primary.</param>
+    /// <param name="worldName">The CosmereWorldDef whose planet the colony moves to.</param>
     [Given("the save's world is {string}")]
     public static void SetWorld(PickleContext ctx, string worldName) {
         ctx.Require(Current.Game != null, "no game is loaded, so this save has no world to set");
         CosmereWorldDef world = CosmereLookup.RequireDef<CosmereWorldDef>(worldName);
-        WorldUtility.Set(world);
         ctx.Require(world.planet != null, $"the world '{worldName}' has no planet for the colony to move to");
         WorldSteps.SwapColonyPlanet(ctx, world.planet!);
-
-        ctx.Require(
-            WorldUtility.Primary == world,
-            $"the world would not move to '{worldName}'; it reads " +
-            $"'{WorldUtility.Primary?.defName ?? "none"}'");
     }
 
     /// <summary>Gives a pawn the ancestry of a shardworld, the way being born there does.</summary>

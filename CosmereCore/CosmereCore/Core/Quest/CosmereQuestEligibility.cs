@@ -105,6 +105,8 @@ public static class CosmereQuestEligibility {
     }
 
     private static bool WorldMatches(string? questWorld, QuestWorldState state) {
+        if (!string.IsNullOrEmpty(questWorld) && string.IsNullOrEmpty(state.world)) return false;
+
         return WorldGate.Matches(questWorld, state.world, state.crossWorld);
     }
 

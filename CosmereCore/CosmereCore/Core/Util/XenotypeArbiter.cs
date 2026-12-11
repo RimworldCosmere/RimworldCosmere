@@ -30,12 +30,14 @@ public static class XenotypeArbiter {
     private static CosmereWorldDef? here;
 
     /// <summary>
-    ///     Takes the draw for one pawn. Called from the head of xenotype generation with the
-    ///     request's tile, or with none, which reads the installed planet.
+    ///     Takes the draw for one pawn on the request's tile. Without a tile it reads the installed
+    ///     planet, or the start planet of the draft while the home planet generates.
     /// </summary>
     public static void Draw(PlanetTile? tile = null) {
         chosen = null;
-        here = tile is { Valid: true } ? WorldUtility.For(tile.Value) : WorldUtility.For(PlanetContext.Installed);
+        if (tile is { Valid: true }) here = WorldUtility.For(tile.Value);
+        else if (PlanetContext.Installed != null) here = WorldUtility.For(PlanetContext.Installed);
+        else here = WorldUtility.For(PlanetTile.Invalid);
 
         if (here?.crossWorld != true) return;
 

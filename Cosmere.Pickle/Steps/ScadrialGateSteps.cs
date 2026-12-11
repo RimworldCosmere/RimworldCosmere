@@ -1,3 +1,4 @@
+using System.Reflection;
 using Cosmere.Core.Quest;
 using Cosmere.Core.Util;
 using Cosmere.Pickle.Lookup;
@@ -15,6 +16,9 @@ namespace Cosmere.Pickle.Steps;
 [PickleSteps]
 public static class ScadrialGateSteps {
     private const string BeadIncident = "Cosmere_Scadrial_Incident_PreservationBead";
+
+    private static readonly FieldInfo TickOfLastCanFireAnswer =
+        typeof(IncidentWorker).GetField("lastCheckCanRunTick", BindingFlags.NonPublic | BindingFlags.Instance)!;
 
     [Then("the mists can start on the colony map")]
     public static void AssertMistsCanStart(PickleContext ctx) {
@@ -92,7 +96,9 @@ public static class ScadrialGateSteps {
     private static void AssertBead(PickleContext ctx, bool expected) {
         Map map = ColonyMap(ctx);
         IncidentDef def = CosmereLookup.RequireDef<IncidentDef>(BeadIncident);
-        bool canFire = def.Worker.CanFireNow(StorytellerUtility.DefaultParmsNow(def.category, map));
+        IncidentWorker worker = def.Worker;
+        TickOfLastCanFireAnswer.SetValue(worker, -1);
+        bool canFire = worker.CanFireNow(StorytellerUtility.DefaultParmsNow(def.category, map));
 
         CosmereLookup.AssertThat(
             ctx,

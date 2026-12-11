@@ -15,7 +15,7 @@ namespace Cosmere.Core.Patch;
 [Patch(typeof(PawnGenerator))]
 public static class XenotypeArbiterPatch {
     [Inject(At.Head, nameof(PawnGenerator.GetXenotypeForGeneratedPawn))]
-    private static void BeforeGetXenotypeForGeneratedPawn() {
-        XenotypeArbiter.Draw();
+    private static void BeforeGetXenotypeForGeneratedPawn(PawnGenerationRequest request) {
+        XenotypeArbiter.Draw(request.Tile);
     }
 }

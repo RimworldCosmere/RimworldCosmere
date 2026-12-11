@@ -49,6 +49,7 @@ public class BondsmithCallingChecker : GameComponent {
         for (int m = 0; m < maps.Count; m++) {
             Verse.Map map = maps[m];
             if (!map.IsPlayerHome) continue;
+            if (!WorldUtility.IsActive(WorldDefOf.Roshar, map)) continue;
             if (TryCallOnMap(map)) return;
         }
     }

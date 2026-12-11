@@ -299,8 +299,8 @@ public class ConnectionMathTests {
         if (end > 0) body = body[..end];
 
         Assert.IsFalse(
-            body.Contains("WorldUtility.Primary", StringComparison.Ordinal),
-            "The save's world must not grant ancestry - that made every baseliner a native."
+            body.Contains("WorldUtility.For(", StringComparison.Ordinal),
+            "The world a pawn stands on must not grant ancestry - that made every baseliner a native."
         );
         Assert.IsFalse(
             body.Contains("crossWorld", StringComparison.Ordinal),

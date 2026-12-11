@@ -238,7 +238,7 @@ public class AmbientWorldGateTests {
             Path.Combine(RepoRoot, "CosmereCore", "CosmereCore", "Core", "Util", "XenotypeArbiter.cs")
         );
 
-        int guard = source.IndexOf("if (primary == null) return false;", StringComparison.Ordinal);
+        int guard = source.IndexOf("if (here == null) return false;", StringComparison.Ordinal);
         int isActive = source.IndexOf("WorldUtility.IsActive", StringComparison.Ordinal);
 
         Assert.IsGreaterThanOrEqualTo(0, guard, "Expected MayAnswer to refuse before a world is set.");

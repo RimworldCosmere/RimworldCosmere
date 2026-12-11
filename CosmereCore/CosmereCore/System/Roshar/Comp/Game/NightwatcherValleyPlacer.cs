@@ -17,7 +17,8 @@ public class NightwatcherValleyPlacer : GameComponent {
     }
 
     private static void PlaceValley() {
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Nightwatcher)) return;
+        Verse.Map? home = Find.AnyPlayerHomeMap;
+        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Nightwatcher, home)) return;
 
         WorldObjectDef? def = DefDatabase<WorldObjectDef>.GetNamedSilentFail("Cosmere_Roshar_NightwatcherValley");
         if (def == null) return;
@@ -27,7 +28,7 @@ public class NightwatcherValleyPlacer : GameComponent {
             if (existing[i].def == def) return;
         }
 
-        if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, 5, 50)) return;
+        if (!TileFinder.TryFindNewSiteTile(out PlanetTile tile, home!.Tile, 5, 50)) return;
 
         RimWorld.Planet.WorldObject valley = WorldObjectMaker.MakeWorldObject(def);
         valley.Tile = tile;

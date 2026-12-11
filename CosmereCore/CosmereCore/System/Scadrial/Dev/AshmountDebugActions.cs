@@ -28,7 +28,7 @@ public static class AshmountDebugActions {
 
         Messages.Message(
             $"Tile {tile.tileId}: ash exposure {exposure:0.00}x, {vents} vent(s) on this map "
-            + $"(generation gate: {FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Ashfall)})",
+            + $"(generation gate: {FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Ashfall, tile)})",
             MessageTypeDefOf.NeutralEvent,
             false
         );

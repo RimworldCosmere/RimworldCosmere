@@ -30,13 +30,15 @@ public class LesserSprenSpawner(Map map) : Verse.MapComponent(map) {
 
     private int mapID = map.GetHashCode();
 
+    /// <summary>Gets a value indicating whether lesser spren appear on this map. False on a map off Roshar.</summary>
+    public bool IsSpawning => FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren, map);
+
     public static void OnClearAllMapsAndWorld() {
         CleanupAllSystems();
     }
 
     public override void MapComponentDraw() {
-        // spren are Honor's and Cultivation's; a Scadrial map should not be growing any
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren)) return;
+        if (!IsSpawning) return;
         SprenDebugOverlay.DrawOverlay();
 
         // process pending inits first: background scanners queue work here while the map is still loading
@@ -61,8 +63,7 @@ public class LesserSprenSpawner(Map map) : Verse.MapComponent(map) {
     }
 
     public override void MapComponentUpdate() {
-        // spren are Honor's and Cultivation's; a Scadrial map should not be growing any
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren)) return;
+        if (!IsSpawning) return;
         base.MapComponentUpdate();
 
         bool onWorldMap = WorldRendererUtility.WorldRendered;
@@ -72,8 +73,7 @@ public class LesserSprenSpawner(Map map) : Verse.MapComponent(map) {
     }
 
     public override void MapComponentTick() {
-        // spren are Honor's and Cultivation's; a Scadrial map should not be growing any
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren)) return;
+        if (!IsSpawning) return;
         base.MapComponentTick();
 
         if (!initialized) return;
@@ -118,8 +118,7 @@ public class LesserSprenSpawner(Map map) : Verse.MapComponent(map) {
     }
 
     public override void MapGenerated() {
-        // spren are Honor's and Cultivation's; a Scadrial map should not be growing any
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren)) return;
+        if (!IsSpawning) return;
         base.MapGenerated();
 
         mapID = map.GetHashCode();

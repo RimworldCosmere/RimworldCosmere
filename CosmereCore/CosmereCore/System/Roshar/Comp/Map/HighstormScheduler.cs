@@ -18,18 +18,13 @@ public class HighstormScheduler(Verse.Map map) : MapComponent(map) {
     private bool warningShown;
     private bool weepingActive;
 
-    private static bool Enabled {
-        get {
-            if (!Mod.EnableHighstorms) return false;
-            return FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Highstorms);
-        }
-    }
+    private bool Enabled => Mod.EnableHighstorms && FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Highstorms, map);
 
     /// <summary>
-    ///     Gets a value indicating whether storms are running at all on this map. False on a world
-    ///     with no Honor, or with highstorms switched off in settings.
+    ///     Gets a value indicating whether storms are running at all on this map. False on a map
+    ///     off Roshar, on a save with no Honor, or with highstorms switched off in settings.
     /// </summary>
-    public static bool IsScheduling => Enabled;
+    public bool IsScheduling => Enabled;
 
     /// <summary>
     ///     Gets the ticks until the next storm, never negative. With no storm scheduled, which is

@@ -52,7 +52,7 @@ public class ResidenceSeedTests {
         int tickStart = source.IndexOf("public override void GameComponentTick", StringComparison.Ordinal);
         string read = source.Substring(readStart, tickStart - readStart);
 
-        Assert.IsTrue(read.Contains("NaturalisingWorld()", StringComparison.Ordinal));
+        Assert.IsTrue(read.Contains("NaturalisingWorld(pawn)", StringComparison.Ordinal));
         Assert.IsTrue(read.Contains("ConnectionMath.SeedTicksForAge", StringComparison.Ordinal));
         Assert.IsTrue(read.Contains("ticksByPawn[pawn.thingIDNumber]", StringComparison.Ordinal));
     }

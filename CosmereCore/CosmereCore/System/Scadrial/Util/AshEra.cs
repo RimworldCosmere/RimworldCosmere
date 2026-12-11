@@ -26,7 +26,7 @@ public static class AshEra {
         if (!Mod.EnableAshfall) return false;
 
         // world/era gated, not Shard - the Ashmounts are Rashek's engineering, run regardless of which Shards are held.
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Ashfall)) return false;
+        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Ashfall, map)) return false;
 
         return IsAshEra(CosmereQuestManager.FindActiveEra());
     }

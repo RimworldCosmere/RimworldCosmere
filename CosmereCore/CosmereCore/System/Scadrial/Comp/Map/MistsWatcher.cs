@@ -17,25 +17,22 @@ public class MistsWatcher(Verse.Map map) : MapComponent(map) {
     private int mistsStartTick;
     private int nextMistsStartTick = -1;
 
-    /// <summary>Gets whether the mists are turned on in the mod settings and present on this world.</summary>
-    public static bool Enabled {
-        get {
-            if (!Mod.EnableMists) return false;
+    /// <summary>A null map, or a map on a world without mists, reads false.</summary>
+    public static bool Enabled(Verse.Map? map) {
+        if (!Mod.EnableMists) return false;
 
-            // no cache: this used to cache in one place and not another, so it could disagree with itself
-            return FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Mists);
-        }
+        return FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Mists, map);
     }
 
     public override void FinalizeInit() {
-        if (!Enabled) return;
+        if (!Enabled(map)) return;
 
         base.FinalizeInit();
         ScheduleNextMists(); // In case it was missed on map load
     }
 
     public override void MapComponentTick() {
-        if (!Enabled) return;
+        if (!Enabled(map)) return;
 
         int currentTick = Find.TickManager.TicksGame;
 
@@ -105,7 +102,7 @@ public class MistsWatcher(Verse.Map map) : MapComponent(map) {
     }
 
     private void ScheduleNextMists() {
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Mists)) {
+        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Mists, map)) {
             return;
         }
 

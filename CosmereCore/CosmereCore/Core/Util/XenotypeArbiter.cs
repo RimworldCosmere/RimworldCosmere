@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Cosmere.Core.Def;
+using InterstellarFramework.Planets;
 using RimWorld;
+using RimWorld.Planet;
 using Verse;
 
 namespace Cosmere.Core.Util;
@@ -24,12 +26,18 @@ public static class XenotypeArbiter {
     [global::System.ThreadStatic]
     private static CosmereWorldDef? chosen;
 
-    /// <summary>Takes the draw for one pawn. Called from the head of xenotype generation.</summary>
-    public static void Draw() {
-        chosen = null;
+    [global::System.ThreadStatic]
+    private static CosmereWorldDef? here;
 
-        CosmereWorldDef? primary = WorldUtility.Primary;
-        if (primary?.crossWorld != true) return;
+    /// <summary>
+    ///     Takes the draw for one pawn. Called from the head of xenotype generation with the
+    ///     request's tile, or with none, which reads the installed planet.
+    /// </summary>
+    public static void Draw(PlanetTile? tile = null) {
+        chosen = null;
+        here = tile is { Valid: true } ? WorldUtility.For(tile.Value) : WorldUtility.For(PlanetContext.Installed);
+
+        if (here?.crossWorld != true) return;
 
         List<CosmereWorldDef> candidates = [];
         List<CosmereWorldDef> worlds = DefDatabase<CosmereWorldDef>.AllDefsListForReading;
@@ -48,15 +56,8 @@ public static class XenotypeArbiter {
     /// <returns>True when that world's patch may set this pawn's xenotype.</returns>
     public static bool MayAnswer(CosmereWorldDef? world) {
         if (world == null) return false;
-
-        // primary can be null while world isn't - IsActive treats a null world as permissive.
-        CosmereWorldDef? primary = WorldUtility.Primary;
-        if (primary == null) return false;
-
-        if (!WorldUtility.IsActive(world)) return false;
-
-        // non-crossworld means IsActive already picked the one active world; nothing left to arbitrate.
-        if (!primary.crossWorld) return true;
+        if (here == null) return false;
+        if (!here.crossWorld) return here == world;
 
         return chosen == world;
     }

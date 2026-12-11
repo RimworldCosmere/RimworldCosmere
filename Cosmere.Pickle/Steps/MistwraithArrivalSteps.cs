@@ -29,7 +29,7 @@ public static class MistwraithArrivalSteps {
         }
 
         ctx.Require(
-            !FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Mists),
+            !FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Mists, RequireMap(ctx)),
             "the mists feature should be off once its Shards are gone");
     }
 

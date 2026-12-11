@@ -11,16 +11,14 @@ public static class WorldConnectionUtility {
         return WorldUtility.WorldForXenotype(pawn?.genes?.Xenotype);
     }
 
-    public static CosmereWorldDef? CurrentWorld {
-        get {
-            CosmereWorldDef? world = WorldUtility.Primary;
-            return world is { crossWorld: false } ? world : null;
-        }
+    public static CosmereWorldDef? CurrentWorld(Pawn? pawn) {
+        CosmereWorldDef? world = WorldUtility.For(pawn);
+        return world is { crossWorld: false } ? world : null;
     }
 
     public static WorldConnection For(Pawn pawn, CosmereWorldDef world) {
         CosmereWorldDef? home = HomeworldFor(pawn);
-        CosmereWorldDef? current = CurrentWorld;
+        CosmereWorldDef? current = CurrentWorld(pawn);
         int ancestry = home == world ? ConnectionMath.AncestryFloor : 0;
         int residence = current == world
             ? ConnectionMath.ResidenceFrom(GameComponentCache<ResidenceTracker>.Get()?.TicksFor(pawn) ?? 0)
@@ -36,7 +34,7 @@ public static class WorldConnectionUtility {
         if (pawn == null) return entries;
 
         CosmereWorldDef? home = HomeworldFor(pawn);
-        CosmereWorldDef? current = CurrentWorld;
+        CosmereWorldDef? current = CurrentWorld(pawn);
 
         if (home != null) entries.Add(For(pawn, home));
         if (current != null && current != home) entries.Add(For(pawn, current));

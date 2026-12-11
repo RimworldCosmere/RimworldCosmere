@@ -3,6 +3,7 @@ using Concord;
 using Cosmere.Core.Def;
 using Cosmere.Core.Settings;
 using Cosmere.Core.Util;
+using InterstellarFramework.Planets;
 using RimWorld;
 using RimWorld.Planet;
 using Verse;
@@ -26,27 +27,23 @@ public static class FactionGeneratorPatch {
         return null;
     }
 
-    public static bool IsFactionAllowedForScenario(FactionDef faction) {
-        // a non-cosmere scenario keeps the full vanilla roster; this guard skips the world lookup below.
-        if (!ScenarioDefUtility.IsCosmere) {
-            return true;
-        }
-
-        // not seeded yet on the worldgen page's first list build; infer instead of allowing everything.
-        CosmereWorldDef? world = WorldUtility.Primary ?? WorldUtility.InferFromScenario();
-        if (world == null) {
-            return true;
-        }
-
+    /// <summary>
+    ///     Whether a faction may exist on a planet: a Cosmere faction on its own world or the cross-world planet, any other faction only outside a Cosmere system.
+    /// </summary>
+    /// <param name="faction">The faction def being created or listed.</param>
+    /// <param name="world">The world of the planet, or null for a planet that is no Cosmere world.</param>
+    /// <param name="planet">The planet itself, or null when it is not built yet.</param>
+    /// <returns>True when the faction may be created there.</returns>
+    public static bool IsFactionAllowedOn(FactionDef faction, CosmereWorldDef? world, Planet? planet) {
         string defName = faction.defName ?? string.Empty;
         CoreModSettings settings = Mod.GetModSettings<CoreModSettings>();
+        bool cosmere = ScenarioDefUtility.IsCosmere;
 
-        if (settings.disableEmpireInCosmereScenarios && defName == "Empire") {
+        if (cosmere && settings.disableEmpireInCosmereScenarios && defName == "Empire") {
             return false;
         }
 
-        // checks defNames Mechanoid/Insect, not labels MechanoidHive/InsectGeneline; the old check was a no-op.
-        if (settings.disableOdysseyFactionsInCosmereScenarios &&
+        if (cosmere && settings.disableOdysseyFactionsInCosmereScenarios &&
             (defName == "Mechanoid" || defName == "Insect")) {
             return false;
         }
@@ -64,9 +61,34 @@ public static class FactionGeneratorPatch {
         }
 
         CosmereWorldDef? home = WorldUtility.WorldForFaction(faction);
+        if (world != null) return world.crossWorld ? home != null : home == world;
 
-        // a cross-world save reaches every shardworld, so any Cosmere faction belongs there.
-        return world.crossWorld ? home != null : home == world;
+        return home == null && !IsBesideCosmereWorld(planet);
+    }
+
+    /// <summary>Whether a planet shares a star system with a Cosmere world without being one, as Braize, Ashyn and the moons do.</summary>
+    /// <param name="planet">The planet to check. Null is never beside a world.</param>
+    /// <returns>True for a planet with no Cosmere world in a system that holds one.</returns>
+    public static bool IsBesideCosmereWorld(Planet? planet) {
+        PlanetDef? def = planet?.def;
+        if (def == null || string.IsNullOrEmpty(def.system) || WorldUtility.For(planet) != null) return false;
+
+        List<CosmereWorldDef> worlds = DefDatabase<CosmereWorldDef>.AllDefsListForReading;
+        for (int i = 0; i < worlds.Count; i++) {
+            if (worlds[i].planet?.system == def.system) return true;
+        }
+
+        return false;
+    }
+
+    internal static (CosmereWorldDef? world, Planet? planet) StartPlanet() {
+        Planet? home = PlanetContext.Home;
+        return home != null ? (WorldUtility.For(home), home) : (WorldUtility.For(PlanetTile.Invalid), null);
+    }
+
+    internal static (CosmereWorldDef? world, Planet? planet) PlanetOf(PlanetLayer layer) {
+        PlanetTile tile = new(0, layer);
+        return (WorldUtility.For(tile), PlanetContext.For(tile));
     }
 
     /// <summary>
@@ -129,8 +151,9 @@ public static class FactionGeneratorConfigurableFactionsPatch {
     }
 
     private static IEnumerable<FactionDef> FilterFactions(IEnumerable<FactionDef> factions) {
+        (CosmereWorldDef? world, Planet? planet) = FactionGeneratorPatch.StartPlanet();
         foreach (FactionDef faction in factions) {
-            bool allowed = FactionGeneratorPatch.IsFactionAllowedForScenario(faction);
+            bool allowed = FactionGeneratorPatch.IsFactionAllowedOn(faction, world, planet);
 
             // concealing (not dropping) avoids vanilla's wall of yellow warnings for expected factions.
             if (!allowed && FactionGeneratorPatch.IsWarnedAboutWhenMissing(faction)) {
@@ -166,10 +189,11 @@ public static class FactionGeneratorCreateFactionPatch {
         nameof(FactionGenerator.CreateFactionAndAddToManager),
         parameterTypes: [typeof(PlanetLayer), typeof(FactionDef)]
     )]
-    private static Control BeforeCreateFactionAndAddToManager(FactionDef facDef) {
+    private static Control BeforeCreateFactionAndAddToManager(PlanetLayer layer, FactionDef facDef) {
         // a scripted story beat outranks the world gate; ordinary world generation does not bypass it.
         if (FactionGeneratorPatch.IsScriptedCreation) return Control.Continue;
 
-        return FactionGeneratorPatch.IsFactionAllowedForScenario(facDef) ? Control.Continue : Control.Cancel;
+        (CosmereWorldDef? world, Planet? planet) = FactionGeneratorPatch.PlanetOf(layer);
+        return FactionGeneratorPatch.IsFactionAllowedOn(facDef, world, planet) ? Control.Continue : Control.Cancel;
     }
 }

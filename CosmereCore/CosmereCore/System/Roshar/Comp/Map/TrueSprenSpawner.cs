@@ -29,12 +29,14 @@ public class TrueSprenSpawner(Verse.Map map) : MapComponent(map) {
         }
     }
 
+    /// <summary>Gets a value indicating whether true spren appear on this map. False on a map off Roshar.</summary>
+    public bool IsSpawning => FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren, map);
+
     private static float BaseSpawnChance =>
         1 / Mod.Settings.nahelSprenSpawnAverageIntervalTicks * Current.Game.storyteller.difficulty.threatScale;
 
     public override void MapComponentTick() {
-        // spren are Honor's and Cultivation's; a Scadrial map should not be growing any
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Spren)) return;
+        if (!IsSpawning) return;
         if (BaseSpawnChance == 0) return;
 
         base.MapComponentTick();

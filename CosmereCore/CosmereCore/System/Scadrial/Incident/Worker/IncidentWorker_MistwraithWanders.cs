@@ -29,8 +29,8 @@ public class IncidentWorker_MistwraithWanders : IncidentWorker {
 
     private bool CanArrive(IncidentParms parms, out IntVec3 entry) {
         entry = IntVec3.Invalid;
-        if (!MistsWatcher.Enabled) return false;
         if (parms.target is not Map { IsPlayerHome: true } map) return false;
+        if (!MistsWatcher.Enabled(map)) return false;
 
         MistwraithArrivalConfig config = def.GetModExtension<MistwraithArrivalConfig>();
         if (CountWild(map) >= config.maxWildPerMap) return false;

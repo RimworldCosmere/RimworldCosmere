@@ -31,8 +31,7 @@ public class WorldGenStep_Ashmounts : WorldGenStep {
     }
 
     public override void GenerateFresh(string seed, PlanetLayer layer) {
-        // WorldBeforeGenerationPatch sets Primary first, so IsActive's null fallback never fires.
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Ashfall)) {
+        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Ashfall, new PlanetTile(0, layer))) {
             AshmountExposureCache.Set([]);
             return;
         }

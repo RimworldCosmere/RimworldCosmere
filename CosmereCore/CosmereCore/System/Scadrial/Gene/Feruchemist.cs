@@ -401,7 +401,7 @@ public class Feruchemist : Metalborn {
     private void EnsureShardTarget() {
         if (!StoresConnection || !string.IsNullOrEmpty(targetShardDefName)) return;
 
-        CosmereWorldDef? world = WorldUtility.Primary;
+        CosmereWorldDef? world = WorldUtility.For(pawn);
         if (world == null) return;
 
         for (int i = 0; i < world.nativeShards.Count; i++) {

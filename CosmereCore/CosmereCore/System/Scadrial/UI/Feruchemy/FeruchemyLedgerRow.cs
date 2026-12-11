@@ -133,7 +133,7 @@ public static class FeruchemyLedgerRow {
     // Only the Shards this save has turned on - the same set EnsureShardTarget seeds from.
     private static List<FloatMenuOption> ShardMenu(Feruchemist gene) {
         List<FloatMenuOption> options = [];
-        CosmereWorldDef? world = WorldUtility.Primary;
+        CosmereWorldDef? world = WorldUtility.For(gene.pawn);
         if (world == null) return options;
 
         for (int i = 0; i < world.nativeShards.Count; i++) {

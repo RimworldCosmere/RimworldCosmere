@@ -52,7 +52,7 @@ public abstract class CosmereQuickstartBase : AbstractQuickstart {
         StringBuilder builder = new StringBuilder(base.GetDescription());
         builder.AppendLine(
             "CC_Quickstart_Shards".Translate().Colorize(ColoredText.TipSectionTitleColor) +
-            (Shards.Count > 0 ? string.Join(", ", Shards) : "None")
+            (Shards.Count > 0 ? string.Join(", ", Shards) : "CC_Quickstart_Shards_None".Translate())
         );
 
         return builder.ToString();

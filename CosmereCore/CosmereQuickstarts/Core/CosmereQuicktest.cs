@@ -1,5 +1,6 @@
 using System;
 using Cosmere.Core.Comp.Game;
+using Cosmere.Core.Patch;
 using Cosmere.Core.Quest;
 using RimWorld;
 using Verse;
@@ -40,6 +41,7 @@ public static class CosmereQuicktest {
     /// <summary>Starts vanilla's quicktest with the given Shards enabled.</summary>
     public static void Start(IReadOnlyList<string> shards) {
         pending = shards;
+        QuicktestSystemPatch.PendingScenario = CrashlandedScenario;
         VanillaQuicktest.Start();
     }
 

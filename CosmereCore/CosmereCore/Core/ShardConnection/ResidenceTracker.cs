@@ -6,7 +6,7 @@ using Verse;
 namespace Cosmere.Core.ShardConnection;
 
 /// <summary>
-///     How long each pawn has lived on the save's world.
+///     How long each pawn has lived on the world they are on.
 /// </summary>
 /// <remarks>
 ///     A pawn who was not born to this world grows into it, passing the ancestry floor at about
@@ -37,11 +37,11 @@ public class ResidenceTracker : Verse.GameComponent {
     }
 
     /// <summary>What this pawn has earned by living here, on the 0-100 Connection scale.</summary>
-    /// <returns>The Connection strength residence has earned, 0 to 100. 0 when the pawn is null, when the save has no naturalising world, or when that world's Shards do not include this one.</returns>
+    /// <returns>The Connection strength residence has earned, 0 to 100. 0 when the pawn is null, when the pawn is on no naturalising world, or when that world's Shards do not include this one.</returns>
     public int StrengthFor(Pawn? pawn, ShardDef shard) {
         if (pawn == null) return 0;
 
-        CosmereWorldDef? world = NaturalisingWorld();
+        CosmereWorldDef? world = NaturalisingWorld(pawn);
         if (world == null) return 0;
 
         // Living on Scadrial grows a tie to Scadrial's Shards. It teaches you nothing of Honor.
@@ -74,13 +74,13 @@ public class ResidenceTracker : Verse.GameComponent {
     }
 
     /// <summary>Raw ticks resident, with no shard-ancestry gate. The read half of <see cref="AdjustTicks" />.</summary>
-    /// <returns>Ticks the pawn has been resident, seeded from its age the first time it is asked for. 0 when the pawn is null or the save has no naturalising world.</returns>
+    /// <returns>Ticks the pawn has been resident, seeded from its age the first time it is asked for. 0 when the pawn is null or is on no naturalising world.</returns>
     public int TicksFor(Pawn? pawn) {
         if (pawn == null) return 0;
 
         if (ticksByPawn.TryGetValue(pawn.thingIDNumber, out int ticks)) return ticks;
 
-        CosmereWorldDef? world = NaturalisingWorld();
+        CosmereWorldDef? world = NaturalisingWorld(pawn);
         if (world == null) return 0;
 
         bool native = world == WorldUtility.WorldForXenotype(pawn.genes?.Xenotype);
@@ -93,14 +93,14 @@ public class ResidenceTracker : Verse.GameComponent {
     public override void GameComponentTick() {
         if (Find.TickManager.TicksGame % TickInterval != 0) return;
 
-        CosmereWorldDef? world = NaturalisingWorld();
-        if (world == null) return;
-
         List<Verse.Map> maps = Find.Maps;
         for (int m = 0; m < maps.Count; m++) {
             List<Pawn> pawns = maps[m].mapPawns.FreeColonistsAndPrisonersSpawned;
             for (int i = 0; i < pawns.Count; i++) {
                 Pawn pawn = pawns[i];
+                CosmereWorldDef? world = NaturalisingWorld(pawn);
+                if (world == null) continue;
+
                 int id = pawn.thingIDNumber;
                 if (ticksByPawn.TryGetValue(id, out int had)) {
                     ticksByPawn[id] = ConnectionMath.ClampResidenceTicks(had, TickInterval);
@@ -112,10 +112,8 @@ public class ResidenceTracker : Verse.GameComponent {
         }
     }
 
-    /// <summary>The world a pawn can naturalise into, or null when this save has none.</summary>
-    /// <returns>The save's primary world, or null when there is no primary world or it is the cross-world sentinel.</returns>
-    private static CosmereWorldDef? NaturalisingWorld() {
-        CosmereWorldDef? world = WorldUtility.Primary;
+    private static CosmereWorldDef? NaturalisingWorld(Pawn pawn) {
+        CosmereWorldDef? world = WorldUtility.For(pawn);
 
         return world is { crossWorld: false } ? world : null;
     }

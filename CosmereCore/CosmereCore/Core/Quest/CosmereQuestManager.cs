@@ -46,7 +46,7 @@ public class CosmereQuestManager : GameComponent {
     public CosmereQuestManager(Verse.Game game) { }
 
     public QuestWorldState BuildWorldState() {
-        Cosmere.Core.Def.CosmereWorldDef? world = WorldUtility.Primary;
+        Cosmere.Core.Def.CosmereWorldDef? world = WorldUtility.For(Find.AnyPlayerHomeMap);
 
         QuestWorldState state = new QuestWorldState {
             currentTick = Find.TickManager.TicksGame,

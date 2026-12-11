@@ -32,7 +32,7 @@ public class NightwatcherValley : RimWorld.Planet.WorldObject {
     }
 
     private static void TriggerEncounterForCaravan(Caravan caravan) {
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Nightwatcher)) return;
+        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Nightwatcher, caravan.Tile)) return;
 
         List<Pawn> pawns = caravan.PawnsListForReading;
         for (int i = 0; i < pawns.Count; i++) {
@@ -50,7 +50,7 @@ public class NightwatcherValley : RimWorld.Planet.WorldObject {
             yield return g;
         }
 
-        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Nightwatcher)) yield break;
+        if (!FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_Nightwatcher, caravan.Tile)) yield break;
 
         List<Pawn> pawns = caravan.PawnsListForReading;
         for (int i = 0; i < pawns.Count; i++) {

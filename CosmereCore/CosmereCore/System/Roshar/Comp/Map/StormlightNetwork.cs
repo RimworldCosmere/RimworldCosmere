@@ -9,7 +9,8 @@ public class StormlightNetwork(Verse.Map map) : MapComponent(map) {
 
     private bool dirty = true;
 
-    private static bool Enabled => FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_StormlightNetwork);
+    /// <summary>Gets a value indicating whether this map's grids distribute Stormlight. False on a map off Roshar.</summary>
+    public bool IsDistributing => FeatureUtility.IsActive(FeatureDefOf.Cosmere_Feature_StormlightNetwork, map);
 
     public List<StormlightNetworkGrid> Networks { get; } = [];
 
@@ -23,7 +24,7 @@ public class StormlightNetwork(Verse.Map map) : MapComponent(map) {
     }
 
     public override void MapComponentTick() {
-        if (!Enabled) return;
+        if (!IsDistributing) return;
         if (!GenTicks.IsTickInterval(DistributeInterval)) return;
 
         if (dirty) {

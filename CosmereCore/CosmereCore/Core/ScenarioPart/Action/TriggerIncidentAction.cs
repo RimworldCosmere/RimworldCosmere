@@ -15,25 +15,28 @@ public class TriggerIncidentAction : ProgressionAction {
             return;
         }
 
-        if (!WorldMatches(incident)) {
+        Map? map = Find.CurrentMap;
+        if (map == null) return;
+
+        if (!WorldMatches(incident, map)) {
             Log.Warn(
                 $"ScenarioProgression: Incident '{incident}' belongs to another world than " +
-                $"'{WorldUtility.Primary?.defName}'; skipping it"
+                $"'{WorldUtility.For(map)?.defName ?? "none"}'; skipping it"
             );
             return;
         }
-
-        Map? map = Find.CurrentMap;
-        if (map == null) return;
 
         IncidentParms parms = StorytellerUtility.DefaultParmsNow(def.category, map);
         def.Worker.TryExecute(parms);
     }
 
-    private static bool WorldMatches(string incidentDefName) {
+    private static bool WorldMatches(string incidentDefName, Map map) {
         CosmereWorldDef? owner = WorldUtility.WorldForDefName(incidentDefName);
-        CosmereWorldDef? primary = WorldUtility.Primary;
+        if (owner == null) return true;
 
-        return WorldGate.Matches(owner?.defName, primary?.defName, primary?.crossWorld ?? false);
+        CosmereWorldDef? here = WorldUtility.For(map);
+        if (here == null) return false;
+
+        return WorldGate.Matches(owner.defName, here.defName, here.crossWorld);
     }
 }

@@ -1,9 +1,10 @@
 @quickstart:TrueDesolationQuickstart
 Feature: a Roshar colony meets only the factions of Roshar
 
-  Scenario: the world has Rosharan factions and none from Scadrial
-    Then the world has a faction from the world "Roshar"
-    And the world has no faction from the world "Scadrial"
+  Scenario: a new game's faction list adds the Rosharan factions and refuses a Scadrian one
+    When a new game's faction list with one faction of the world "Scadrial" is generated on the colony's layer
+    Then that faction list added a faction from the world "Roshar"
+    And that faction list added no faction from the world "Scadrial"
     Then no errors were logged
 
   Scenario: no faction builds a settlement on Braize

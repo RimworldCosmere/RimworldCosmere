@@ -15,10 +15,9 @@ namespace Cosmere.Core.UI;
 /// </summary>
 public class Page_CosmereStart : Page {
     private const float Unit = 16f;
-    private const float ColumnWidth = 640f;
     private const float RowHeight = Unit * 4f;
     private const float ButtonWidth = 150f;
-    private const float ValueWidth = 220f;
+    private const float ValueWidth = 280f;
 
     private static readonly Color LabelColor = new Color(0.86f, 0.79f, 0.62f);
     private static readonly Color DividerColor = new Color(1f, 1f, 1f, 0.12f);
@@ -36,8 +35,7 @@ public class Page_CosmereStart : Page {
     /// <inheritdoc />
     public override void DoWindowContents(Rect inRect) {
         DrawPageTitle(inRect);
-        Rect main = GetMainRect(inRect);
-        Rect column = new Rect(main.x, main.y, Mathf.Min(ColumnWidth, main.width), main.height);
+        Rect column = GetMainRect(inRect);
 
         string blurb = "CC_StartPage_Blurb".Translate();
         float blurbHeight;

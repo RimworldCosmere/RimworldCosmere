@@ -199,6 +199,7 @@
     <label>Salas</label>
     <description>One of the three moons of Roshar.</description>
     <distanceAu>0.0018</distanceAu>
+    <periodDays>5</periodDays>
     <config>
       <radius>0.27</radius>
       <composition>ISF_Rocky</composition>
@@ -217,6 +218,7 @@
     <label>Nomon</label>
     <description>The pale blue moon of Roshar.</description>
     <distanceAu>0.0026</distanceAu>
+    <periodDays>8.7</periodDays>
     <config>
       <radius>0.25</radius>
       <composition>ISF_Rocky</composition>
@@ -235,6 +237,7 @@
     <label>Mishim</label>
     <description>A small green moon of Roshar.</description>
     <distanceAu>0.0034</distanceAu>
+    <periodDays>13</periodDays>
     <config>
       <radius>0.1</radius>
       <composition>ISF_Rocky</composition>

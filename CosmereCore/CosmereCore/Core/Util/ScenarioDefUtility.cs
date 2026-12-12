@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Cosmere.Core.Def;
 using Cosmere.Core.DefModExtension;
+using InterstellarFramework.SystemView;
 using RimWorld;
 using Verse;
 using DefModExtension_Shards = Cosmere.Core.DefModExtension.Shards;
@@ -17,18 +18,18 @@ namespace Cosmere.Core.Util;
 ///     player-saved custom scenario resolves to null, and every caller has to cope with that.
 /// </remarks>
 public static class ScenarioDefUtility {
-    public static ScenarioDef? Current {
-        get {
-            string? name = Find.Scenario?.name;
-            if (string.IsNullOrEmpty(name)) return null;
+    public static ScenarioDef? Current => For(Find.Scenario);
 
-            List<ScenarioDef> defs = DefDatabase<ScenarioDef>.AllDefsListForReading;
-            for (int i = 0; i < defs.Count; i++) {
-                if (defs[i].label == name) return defs[i];
-            }
+    public static ScenarioDef? For(Scenario? scenario) {
+        string? name = scenario?.name;
+        if (string.IsNullOrEmpty(name)) return null;
 
-            return null;
+        List<ScenarioDef> defs = DefDatabase<ScenarioDef>.AllDefsListForReading;
+        for (int i = 0; i < defs.Count; i++) {
+            if (defs[i].label == name) return defs[i];
         }
+
+        return null;
     }
 
     /// <summary>
@@ -60,4 +61,16 @@ public static class ScenarioDefUtility {
     ///     recognised, so a custom scenario stays editable rather than silently locking.
     /// </summary>
     public static bool AllowsChange => CurrentShards?.allowChange ?? true;
+
+    /// <summary>
+    ///     Finds the scenario a start takes its star system from: the scenario itself when it names a
+    ///     system, else Cosmere's Crashlanded, which starts in the unnamed planet's system.
+    /// </summary>
+    /// <param name="scenario">The scenario being started, or null for one that belongs to no def.</param>
+    /// <returns>The scenario to seed the star system draft from.</returns>
+    public static ScenarioDef SystemScenarioFor(ScenarioDef? scenario) {
+        return scenario != null && ScenarioSystemExtension.SystemOf(scenario) != null
+            ? scenario
+            : DefDatabase<ScenarioDef>.GetNamed("Cosmere_Scenario_Crashlanded");
+    }
 }

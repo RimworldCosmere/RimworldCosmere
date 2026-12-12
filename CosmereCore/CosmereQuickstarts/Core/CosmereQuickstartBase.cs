@@ -28,8 +28,7 @@ public abstract class CosmereQuickstartBase : AbstractQuickstart {
     ///     Gets the scenario whose star system the colony starts in: the quickstart's own scenario
     ///     when it names a system, else Cosmere's Crashlanded.
     /// </summary>
-    public virtual ScenarioDef SystemScenario =>
-        ScenarioSystemExtension.SystemOf(scenario) != null ? scenario : CosmereQuicktest.CrashlandedScenario;
+    public virtual ScenarioDef SystemScenario => ScenarioDefUtility.SystemScenarioFor(scenario);
 
     /// <summary>Seeds the Create System draft from <see cref="SystemScenario" />, and settles the default Shards when <see cref="Shards" /> has any.</summary>
     public override void PreGenerateWorld() {

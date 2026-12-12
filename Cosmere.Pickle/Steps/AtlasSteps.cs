@@ -1,3 +1,4 @@
+using System.Reflection;
 using Cosmere.Pickle.Lookup;
 using Cosmere.System.Scadrial.Kandra;
 using Cosmere.System.Scadrial.Patch.Rendering;
@@ -36,6 +37,20 @@ public static class AtlasSteps {
             !LargePawnAtlasBypassPatch.DrawsPastAtlasFrame(pawn),
             $"'{nickname}' should use the pawn atlas",
             () => Describe(pawn));
+    }
+
+    /// <summary>Reads the pawn's size once, then puts the size cache's stamp ahead of the clock, as a colony started after a longer game finds it.</summary>
+    /// <param name="ctx">The scenario's context.</param>
+    /// <param name="nickname">The pawn's short name.</param>
+    /// <param name="ticks">How far ahead of the game's clock the stamp goes.</param>
+    [Given("the koloss size of {string} was last read {int} ticks after the game's clock")]
+    public static void StampSizeAhead(PickleContext ctx, string nickname, int ticks) {
+        Pawn pawn = CosmereLookup.RequirePawn(ctx, nickname);
+        FieldInfo? stamp = typeof(KolossBulk).GetField("CachedAt", BindingFlags.NonPublic | BindingFlags.Static);
+        ctx.Require(stamp != null, "KolossBulk has no CachedAt field left to stamp");
+
+        KolossBulk.For(pawn);
+        stamp!.SetValue(null, Find.TickManager.TicksGame + ticks);
     }
 
     private static string Describe(Pawn pawn) {

@@ -54,7 +54,7 @@ public static class KolossBulk {
         int now = Find.TickManager?.TicksGame ?? 0;
 
         // Wholesale rather than per-entry, so dead and despawned pawns cannot pile up in here.
-        if (now - CachedAt >= RefreshInterval) {
+        if (now - CachedAt >= RefreshInterval || now < CachedAt) {
             Cached.Clear();
             CachedAt = now;
         }

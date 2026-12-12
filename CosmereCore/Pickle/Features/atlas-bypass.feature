@@ -17,6 +17,16 @@ Feature: a humanlike pawn drawn larger than a person skips the pawn atlas
     Then "Tarrek" skips the pawn atlas
     And no errors were logged
 
+  Scenario: a koloss grows in a colony started after a longer game
+    The size read in the game before must not outlive that game.
+
+    Given a colonist "Tarrek" exists
+    And the koloss size of "Tarrek" was last read 5000 ticks after the game's clock
+    When "Tarrek" is given hediff "Cosmere_Scadrial_Hediff_KolossGrowth"
+    And I wait 300 ticks
+    Then "Tarrek" skips the pawn atlas
+    And no errors were logged
+
   @same-world
   Scenario: a plain colonist uses the pawn atlas
     Given a colonist "Wellan" exists
